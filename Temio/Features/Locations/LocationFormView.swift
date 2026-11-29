@@ -21,12 +21,21 @@ struct LocationFormView: View {
   @State private var category: LocationCategory = .natureLandscape
   @State private var memo = ""
   @State private var selectedTags: Set<Tag> = []
+  @State private var hasBestSeason = false
+  @State private var bestSeasonStart: Date
+  @State private var bestSeasonEnd: Date
   init(
     location: Location?,
     initialCoordinate: CLLocationCoordinate2D? = nil
   ) {
     self.location = location
     self.initialCoordinate = initialCoordinate
+    _bestSeasonStart = State(
+      initialValue: location?.bestSeasonStart
+        ?? Calendar.current.date(from: DateComponents(month: 4, day: 1)) ?? .now)
+    _bestSeasonEnd = State(
+      initialValue: location?.bestSeasonEnd
+        ?? Calendar.current.date(from: DateComponents(month: 4, day: 30)) ?? .now)
   }
 
   private var isValid: Bool {
@@ -59,6 +68,18 @@ struct LocationFormView: View {
       }
       Section("タグ") {
         TagPickerView(selectedTags: $selectedTags)
+      }
+      Section {
+        Toggle("ベストシーズンを記録", isOn: $hasBestSeason)
+        if hasBestSeason {
+          DatePicker("始まりの目安", selection: $bestSeasonStart, displayedComponents: .date)
+          DatePicker(
+            "終わりの目安", selection: $bestSeasonEnd, in: bestSeasonStart..., displayedComponents: .date)
+        }
+      } header: {
+        Text("ベストシーズン")
+      } footer: {
+        Text("桜の満開期など、最も美しい時期の目安を記録します。")
       }
       Section("メモ") {
         TextField("メモ", text: $memo, axis: .vertical)
@@ -95,6 +116,13 @@ struct LocationFormView: View {
     category = location.category
     memo = location.memo ?? ""
     selectedTags = Set(location.tags)
+    hasBestSeason = location.bestSeasonStart != nil || location.bestSeasonEnd != nil
+    if let bestSeasonStart = location.bestSeasonStart {
+      self.bestSeasonStart = bestSeasonStart
+    }
+    if let bestSeasonEnd = location.bestSeasonEnd {
+      self.bestSeasonEnd = bestSeasonEnd
+    }
   }
 
   private func save() {
@@ -113,12 +141,16 @@ struct LocationFormView: View {
       location.category = category
       location.memo = trimmedMemo.isEmpty ? nil : trimmedMemo
       location.tags = Array(selectedTags)
+      location.bestSeasonStart = hasBestSeason ? bestSeasonStart : nil
+      location.bestSeasonEnd = hasBestSeason ? bestSeasonEnd : nil
     } else {
       let newLocation = Location(
         name: trimmedName, latitude: latitude, longitude: longitude, category: category)
       newLocation.address = trimmedAddress.isEmpty ? nil : trimmedAddress
       newLocation.memo = trimmedMemo.isEmpty ? nil : trimmedMemo
       newLocation.tags = Array(selectedTags)
+      newLocation.bestSeasonStart = hasBestSeason ? bestSeasonStart : nil
+      newLocation.bestSeasonEnd = hasBestSeason ? bestSeasonEnd : nil
       modelContext.insert(newLocation)
     }
     dismiss()

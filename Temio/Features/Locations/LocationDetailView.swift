@@ -8,6 +8,9 @@ struct LocationDetailView: View {
   @Bindable var location: Location
   @Environment(\.modelContext) private var modelContext
   @State private var isEditing = false
+  @State private var isAddingSchedule = false
+  @State private var isAddingVisit = false
+  @State private var visitToEdit: Visit?
 
   /// 開始日時の新しい順に並べた撮影予定。キャンセル済みは末尾に回す。
   private var visibleSchedules: [Schedule] {
@@ -32,6 +35,11 @@ struct LocationDetailView: View {
             Text(address)
               .font(TemioTypography.body)
           }
+          if let bestSeason = bestSeasonText {
+            Label(bestSeason, systemImage: "leaf")
+              .font(TemioTypography.caption)
+              .foregroundStyle(.pink)
+          }
           if !location.tags.isEmpty {
             ScrollView(.horizontal, showsIndicators: false) {
               HStack(spacing: TemioTheme.Spacing.tight / 2) {
@@ -54,25 +62,24 @@ struct LocationDetailView: View {
             .font(TemioTypography.body)
         }
       }
-      Section("訪問履歴") {
+      Section {
         if location.visits.isEmpty {
           Text("まだ訪問記録がありません")
             .foregroundStyle(.secondary)
         } else {
           ForEach(location.visits.sorted(by: { $0.visitedAt > $1.visitedAt })) { visit in
-            VStack(alignment: .leading, spacing: 4) {
-              Text(visit.visitedAt, format: .dateTime.year().month().day())
-                .font(TemioTypography.caption)
-              if let memo = visit.memo, !memo.isEmpty {
-                Text(memo)
-                  .font(TemioTypography.body)
-                  .foregroundStyle(.secondary)
-              }
+            Button {
+              visitToEdit = visit
+            } label: {
+              VisitRow(visit: visit)
             }
+            .buttonStyle(.plain)
           }
         }
+      } header: {
+        Text("訪問履歴")
       }
-      Section("撮影予定") {
+      Section {
         if visibleSchedules.isEmpty {
           Text("撮影予定はまだありません")
             .foregroundStyle(.secondary)
@@ -81,6 +88,8 @@ struct LocationDetailView: View {
             ScheduleRow(schedule: schedule)
           }
         }
+      } header: {
+        Text("撮影予定")
       }
     }
     .navigationTitle(location.name)
@@ -89,7 +98,26 @@ struct LocationDetailView: View {
     #endif
     .toolbar {
       ToolbarItem(placement: .primaryAction) {
-        Button("編集") { isEditing = true }
+        Menu {
+          Button {
+            isAddingSchedule = true
+          } label: {
+            Label("撮影予定を追加", systemImage: "calendar.badge.plus")
+          }
+          Button {
+            isAddingVisit = true
+          } label: {
+            Label("訪問記録を追加", systemImage: "book.badge.plus")
+          }
+          Button {
+            isEditing = true
+          } label: {
+            Label("編集", systemImage: "pencil")
+          }
+        } label: {
+          Image(systemName: "plus")
+        }
+        .accessibilityLabel("撮影予定・訪問記録を追加")
       }
       ToolbarItem(placement: .secondaryAction) {
         Button {
@@ -105,6 +133,33 @@ struct LocationDetailView: View {
       }
       .presentationDetents([.large])
     }
+    .sheet(isPresented: $isAddingSchedule) {
+      NavigationStack {
+        ScheduleFormView(schedule: nil, initialLocation: location)
+      }
+      .presentationDetents([.large])
+    }
+    .sheet(isPresented: $isAddingVisit) {
+      NavigationStack {
+        VisitFormView(visit: nil, initialDate: .now)
+      }
+      .presentationDetents([.large])
+    }
+    .sheet(item: $visitToEdit) { visit in
+      NavigationStack {
+        VisitFormView(visit: visit)
+      }
+      .presentationDetents([.large])
+    }
+  }
+
+  /// ベストシーズンの表示テキスト（例: 4月1日 – 4月30日）。
+  private var bestSeasonText: String? {
+    guard let start = location.bestSeasonStart, let end = location.bestSeasonEnd else {
+      return nil
+    }
+    let format = Date.FormatStyle(date: .abbreviated, time: .omitted)
+    return "\(start.formatted(format)) – \(end.formatted(format))"
   }
 
   /// Apple Maps のナビゲーション画面を起動する（要件 §3.7）。
