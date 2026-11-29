@@ -8,6 +8,7 @@ struct DiscoverView: View {
 
   @Query(sort: \Location.name) private var locations: [Location]
   @State private var searchText = ""
+  @State private var isAddingLocation = false
 
   private var filtered: [Location] {
     if searchText.isEmpty { return locations }
@@ -42,16 +43,20 @@ struct DiscoverView: View {
       .searchable(text: $searchText, prompt: "スポット名・タグで検索")
       .toolbar {
         ToolbarItem(placement: .primaryAction) {
-          NavigationLink(value: Destination.newLocation) {
+          Button {
+            isAddingLocation = true
+          } label: {
             Image(systemName: "plus")
           }
           .accessibilityLabel("スポットを追加")
         }
       }
+      .sheet(isPresented: $isAddingLocation) {
+        NavigationStack {
+          LocationFormView(location: nil)
+        }
+        .presentationDetents([.large])
+      }
     }
-  }
-
-  private enum Destination: Hashable {
-    case newLocation
   }
 }
