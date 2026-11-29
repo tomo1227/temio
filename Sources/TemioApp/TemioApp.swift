@@ -8,7 +8,8 @@ struct TemioApp: App {
 
   init() {
     container = try! ModelContainer(
-      for: Location.self, Visit.self, Schedule.self, Tag.self, EnvironmentalCondition.self
+      for: Location.self, Visit.self, Schedule.self, Tag.self, EnvironmentalCondition.self,
+      Source.self, Photo.self, WeatherForecast.self, TidePrediction.self
     )
   }
 
