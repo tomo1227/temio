@@ -7,10 +7,14 @@ let package = Package(
   platforms: [.iOS(.v27), .macOS(.v27)],
   products: [
     .library(name: "TemioCore", targets: ["TemioCore"])
-  ],
-  targets: [
+  ],  targets: [
     .target(name: "TemioCore"),
-    .executableTarget(name: "TemioApp", dependencies: ["TemioCore"]),
+    .target(
+      name: "Temio",
+      dependencies: ["TemioCore"],
+      path: "Temio",
+      sources: ["Features", "DesignSystem", "TemioApp.swift"]
+    ),
     .testTarget(name: "TemioCoreTests", dependencies: ["TemioCore"]),
   ]
 )
