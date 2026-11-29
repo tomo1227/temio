@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 /// 撮影スポットの分類。
-public enum LocationCategory: String, Codable, CaseIterable, Identifiable {
+public enum LocationCategory: String, Codable, CaseIterable, Identifiable, Sendable {
   case natureLandscape
   case astrophotography
   case flowersPlants
