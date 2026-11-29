@@ -1,3 +1,4 @@
+import MapKit
 import SwiftData
 import SwiftUI
 import TemioCore
@@ -10,6 +11,9 @@ struct LocationFormView: View {
   /// nil の場合は新規作成。
   let location: Location?
 
+  /// 新規作成時に座標欄へ事前入力する値。地図画面から呼ぶ場合に利用する。
+  let initialCoordinate: CLLocationCoordinate2D?
+
   @State private var name = ""
   @State private var latitudeText = ""
   @State private var longitudeText = ""
@@ -17,6 +21,13 @@ struct LocationFormView: View {
   @State private var category: LocationCategory = .natureLandscape
   @State private var memo = ""
   @State private var selectedTags: Set<Tag> = []
+  init(
+    location: Location?,
+    initialCoordinate: CLLocationCoordinate2D? = nil
+  ) {
+    self.location = location
+    self.initialCoordinate = initialCoordinate
+  }
 
   private var isValid: Bool {
     !name.trimmingCharacters(in: .whitespaces).isEmpty
@@ -71,6 +82,11 @@ struct LocationFormView: View {
   }
 
   private func populate() {
+    if let initialCoordinate, location == nil {
+      latitudeText = String(initialCoordinate.latitude)
+      longitudeText = String(initialCoordinate.longitude)
+      return
+    }
     guard let location else { return }
     name = location.name
     latitudeText = String(location.latitude)
@@ -83,8 +99,9 @@ struct LocationFormView: View {
 
   private func save() {
     let trimmedName = name.trimmingCharacters(in: .whitespaces)
-    let latitude = Double(latitudeText)!
-    let longitude = Double(longitudeText)!
+    guard let latitude = Double(latitudeText), let longitude = Double(longitudeText) else {
+      return
+    }
     let trimmedAddress = address.trimmingCharacters(in: .whitespaces)
     let trimmedMemo = memo.trimmingCharacters(in: .whitespaces)
 

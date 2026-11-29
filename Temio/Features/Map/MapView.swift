@@ -11,6 +11,7 @@ struct MapView: View {
   @State private var isShowingFilter = false
   @State private var isAddingLocation = false
   @State private var cameraPosition: MapCameraPosition = .automatic
+  @State private var mapCenterCoordinate = CLLocationCoordinate2D()
 
   /// フィルタを適用した表示対象のスポット。
   private var visibleLocations: [Location] {
@@ -38,6 +39,17 @@ struct MapView: View {
       }
       .overlay(alignment: .bottomTrailing) {
         filterBadge
+      }
+      .overlay {
+        if !isAddingLocation {
+          Image(systemName: "plus.viewfinder")
+            .font(.title2)
+            .foregroundStyle(.secondary)
+            .accessibilityHidden(true)
+        }
+      }
+      .onMapCameraChange { context in
+        mapCenterCoordinate = context.camera.centerCoordinate
       }
       .safeAreaInset(edge: .bottom) {
         if let selectedLocation {
@@ -69,7 +81,7 @@ struct MapView: View {
       }
       .sheet(isPresented: $isAddingLocation) {
         NavigationStack {
-          LocationFormView(location: nil)
+          LocationFormView(location: nil, initialCoordinate: mapCenterCoordinate)
         }
         .presentationDetents([.large])
       }
