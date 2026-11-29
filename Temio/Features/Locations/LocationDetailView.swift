@@ -1,3 +1,4 @@
+import MapKit
 import SwiftData
 import SwiftUI
 import TemioCore
@@ -90,6 +91,13 @@ struct LocationDetailView: View {
       ToolbarItem(placement: .primaryAction) {
         Button("編集") { isEditing = true }
       }
+      ToolbarItem(placement: .secondaryAction) {
+        Button {
+          openInMaps()
+        } label: {
+          Label("ナビで開く", systemImage: "location.north.circle")
+        }
+      }
     }
     .sheet(isPresented: $isEditing) {
       NavigationStack {
@@ -97,5 +105,26 @@ struct LocationDetailView: View {
       }
       .presentationDetents([.large])
     }
+  }
+
+  /// Apple Maps のナビゲーション画面を起動する（要件 §3.7）。
+  private func openInMaps() {
+    let coordinate = CLLocationCoordinate2D(
+      latitude: location.latitude, longitude: location.longitude)
+    let currentLocation = CLLocation(
+      coordinate: coordinate, altitude: 0, horizontalAccuracy: 0, verticalAccuracy: 0,
+      timestamp: Date())
+    let address: MKAddress? =
+      if let addressText = location.address {
+        MKAddress(fullAddress: addressText, shortAddress: nil)
+      } else {
+        nil
+      }
+    let mapItem = MKMapItem(location: currentLocation, address: address)
+    mapItem.name = location.name
+    mapItem.openInMaps(
+      launchOptions: [
+        MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeDefault
+      ])
   }
 }
