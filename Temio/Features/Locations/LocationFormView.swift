@@ -30,7 +30,7 @@ struct LocationFormView: View {
         TextField("住所（任意）", text: $address)
         Picker("カテゴリ", selection: $category) {
           ForEach(LocationCategory.allCases) { category in
-            Label(category.rawValue, systemImage: category.style.symbol)
+            Label(category.displayName, systemImage: category.style.symbol)
               .foregroundStyle(category.style.tint)
               .tag(category)
           }

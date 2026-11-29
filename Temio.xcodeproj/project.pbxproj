@@ -18,6 +18,7 @@
 		8A2BFF38EF2E63BA0FC9EBE0 /* LocationFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 824F9250805A2CE7DDCD4565 /* LocationFormView.swift */; };
 		A3A69445DFFD7A579BAD46CD /* TemioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FC401E69FA50F50E2C751B1 /* TemioApp.swift */; };
 		AB1F07B432C1190D7A152416 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2CE034B23CBC1EBC9F86418 /* RootTabView.swift */; };
+		B120A5344496211B723D3599 /* CategoryDisplayNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = C494229067416082EB54B106 /* CategoryDisplayNames.swift */; };
 		FE694E4DD8C5A75ECF626EA2 /* TemioTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5607342487FF8E21E4345B8 /* TemioTheme.swift */; };
 /* End PBXBuildFile section */
 
@@ -34,6 +35,7 @@
 		B5607342487FF8E21E4345B8 /* TemioTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioTheme.swift; sourceTree = "<group>"; };
 		B7F1334C893C2F66A3428736 /* TemioTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioTypography.swift; sourceTree = "<group>"; };
 		C340E89E3A4A81B14DF4963D /* temio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = temio; path = .; sourceTree = SOURCE_ROOT; };
+		C494229067416082EB54B106 /* CategoryDisplayNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryDisplayNames.swift; sourceTree = "<group>"; };
 		FD172F6BF23F35FC294E4E15 /* TagPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagPickerView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -81,6 +83,7 @@
 		94BA0F06043FD50DF976045D /* DesignSystem */ = {
 			isa = PBXGroup;
 			children = (
+				C494229067416082EB54B106 /* CategoryDisplayNames.swift */,
 				90768E6C8827EEB26F2767C8 /* LocationCard.swift */,
 				14E6D254E1EC669C4FC8CBE3 /* LocationCategoryStyle.swift */,
 				B5607342487FF8E21E4345B8 /* TemioTheme.swift */,
@@ -184,6 +187,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B120A5344496211B723D3599 /* CategoryDisplayNames.swift in Sources */,
 				3875D54D08E08312047A20A6 /* DiscoverView.swift in Sources */,
 				33A96110027E324E1990DA9C /* FeaturePlaceholderView.swift in Sources */,
 				60310F9E2C5231D4FBC0D47D /* LocationCard.swift in Sources */,
