@@ -1,0 +1,399 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		308A81FA23972957C7CE4B4E /* LocationCategoryStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14E6D254E1EC669C4FC8CBE3 /* LocationCategoryStyle.swift */; };
+		33A96110027E324E1990DA9C /* FeaturePlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA38F4BADE9581E76776FAB /* FeaturePlaceholderView.swift */; };
+		37148301745741E5D5E81D21 /* TemioCore in Frameworks */ = {isa = PBXBuildFile; productRef = A7B9E62F296668FFE5670AA9 /* TemioCore */; };
+		3875D54D08E08312047A20A6 /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A728C19D2460ADB280FCF296 /* DiscoverView.swift */; };
+		39E2FF61B53ADFA458C1C77B /* LocationDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F8399FBC3C29A6AABFE7EA1 /* LocationDetailView.swift */; };
+		60310F9E2C5231D4FBC0D47D /* LocationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90768E6C8827EEB26F2767C8 /* LocationCard.swift */; };
+		67FCEA3B2ED14BE3280006FB /* TemioTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F1334C893C2F66A3428736 /* TemioTypography.swift */; };
+		80A1E6BDC71B6B7F14E2ABB6 /* TagPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD172F6BF23F35FC294E4E15 /* TagPickerView.swift */; };
+		8A2BFF38EF2E63BA0FC9EBE0 /* LocationFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 824F9250805A2CE7DDCD4565 /* LocationFormView.swift */; };
+		A3A69445DFFD7A579BAD46CD /* TemioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FC401E69FA50F50E2C751B1 /* TemioApp.swift */; };
+		AB1F07B432C1190D7A152416 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2CE034B23CBC1EBC9F86418 /* RootTabView.swift */; };
+		FE694E4DD8C5A75ECF626EA2 /* TemioTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5607342487FF8E21E4345B8 /* TemioTheme.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		14E6D254E1EC669C4FC8CBE3 /* LocationCategoryStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationCategoryStyle.swift; sourceTree = "<group>"; };
+		2AA38F4BADE9581E76776FAB /* FeaturePlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturePlaceholderView.swift; sourceTree = "<group>"; };
+		2AA492C03B3CA153511F54BD /* Temio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Temio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3FC401E69FA50F50E2C751B1 /* TemioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioApp.swift; sourceTree = "<group>"; };
+		5F8399FBC3C29A6AABFE7EA1 /* LocationDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationDetailView.swift; sourceTree = "<group>"; };
+		824F9250805A2CE7DDCD4565 /* LocationFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationFormView.swift; sourceTree = "<group>"; };
+		90768E6C8827EEB26F2767C8 /* LocationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationCard.swift; sourceTree = "<group>"; };
+		A728C19D2460ADB280FCF296 /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverView.swift; sourceTree = "<group>"; };
+		B2CE034B23CBC1EBC9F86418 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		B5607342487FF8E21E4345B8 /* TemioTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioTheme.swift; sourceTree = "<group>"; };
+		B7F1334C893C2F66A3428736 /* TemioTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioTypography.swift; sourceTree = "<group>"; };
+		C340E89E3A4A81B14DF4963D /* temio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = temio; path = .; sourceTree = SOURCE_ROOT; };
+		FD172F6BF23F35FC294E4E15 /* TagPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagPickerView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		ACB90FCFAFB79BEE698F48BD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				37148301745741E5D5E81D21 /* TemioCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1FEB866EAEFC308B40CFDD71 /* Locations */ = {
+			isa = PBXGroup;
+			children = (
+				5F8399FBC3C29A6AABFE7EA1 /* LocationDetailView.swift */,
+				824F9250805A2CE7DDCD4565 /* LocationFormView.swift */,
+				FD172F6BF23F35FC294E4E15 /* TagPickerView.swift */,
+			);
+			path = Locations;
+			sourceTree = "<group>";
+		};
+		453B922E44CF87C99968780C /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				2AA38F4BADE9581E76776FAB /* FeaturePlaceholderView.swift */,
+				B2CE034B23CBC1EBC9F86418 /* RootTabView.swift */,
+				4B6D40897B9CD4FB037D534A /* Discover */,
+				1FEB866EAEFC308B40CFDD71 /* Locations */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		4B6D40897B9CD4FB037D534A /* Discover */ = {
+			isa = PBXGroup;
+			children = (
+				A728C19D2460ADB280FCF296 /* DiscoverView.swift */,
+			);
+			path = Discover;
+			sourceTree = "<group>";
+		};
+		94BA0F06043FD50DF976045D /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				90768E6C8827EEB26F2767C8 /* LocationCard.swift */,
+				14E6D254E1EC669C4FC8CBE3 /* LocationCategoryStyle.swift */,
+				B5607342487FF8E21E4345B8 /* TemioTheme.swift */,
+				B7F1334C893C2F66A3428736 /* TemioTypography.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		AF7302A8FE060C14698F3DFA /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				C340E89E3A4A81B14DF4963D /* temio */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		C53040BACCD74831EE866037 = {
+			isa = PBXGroup;
+			children = (
+				AF7302A8FE060C14698F3DFA /* Packages */,
+				F27687BA2F99A8AF70549E39 /* Temio */,
+				CE21B985EC64E8A777F79BA0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CE21B985EC64E8A777F79BA0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2AA492C03B3CA153511F54BD /* Temio.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F27687BA2F99A8AF70549E39 /* Temio */ = {
+			isa = PBXGroup;
+			children = (
+				3FC401E69FA50F50E2C751B1 /* TemioApp.swift */,
+				94BA0F06043FD50DF976045D /* DesignSystem */,
+				453B922E44CF87C99968780C /* Features */,
+			);
+			path = Temio;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FF86D01094FDE41C9CB49414 /* Temio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9DDD13D16CFCA45D236C0084 /* Build configuration list for PBXNativeTarget "Temio" */;
+			buildPhases = (
+				A89CA8CA451D664A3F6C1768 /* Sources */,
+				ACB90FCFAFB79BEE698F48BD /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Temio;
+			packageProductDependencies = (
+				A7B9E62F296668FFE5670AA9 /* TemioCore */,
+			);
+			productName = Temio;
+			productReference = 2AA492C03B3CA153511F54BD /* Temio.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5838248A2B897438510BB7E6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = CABAC06A96C5D69D9F51CF8C /* Build configuration list for PBXProject "Temio" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C53040BACCD74831EE866037;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				279134CCB924F96516677246 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CE21B985EC64E8A777F79BA0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FF86D01094FDE41C9CB49414 /* Temio */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A89CA8CA451D664A3F6C1768 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3875D54D08E08312047A20A6 /* DiscoverView.swift in Sources */,
+				33A96110027E324E1990DA9C /* FeaturePlaceholderView.swift in Sources */,
+				60310F9E2C5231D4FBC0D47D /* LocationCard.swift in Sources */,
+				308A81FA23972957C7CE4B4E /* LocationCategoryStyle.swift in Sources */,
+				39E2FF61B53ADFA458C1C77B /* LocationDetailView.swift in Sources */,
+				8A2BFF38EF2E63BA0FC9EBE0 /* LocationFormView.swift in Sources */,
+				AB1F07B432C1190D7A152416 /* RootTabView.swift in Sources */,
+				80A1E6BDC71B6B7F14E2ABB6 /* TagPickerView.swift in Sources */,
+				A3A69445DFFD7A579BAD46CD /* TemioApp.swift in Sources */,
+				FE694E4DD8C5A75ECF626EA2 /* TemioTheme.swift in Sources */,
+				67FCEA3B2ED14BE3280006FB /* TemioTypography.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		7362BB225FBC36F562676744 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tomo1227.Temio;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		7A8255A9632BA20BADF2BB56 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9AE8549CF575C9BA1429DA2C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CA880945953BDC3AE12ECD80 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tomo1227.Temio;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9DDD13D16CFCA45D236C0084 /* Build configuration list for PBXNativeTarget "Temio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA880945953BDC3AE12ECD80 /* Debug */,
+				7362BB225FBC36F562676744 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CABAC06A96C5D69D9F51CF8C /* Build configuration list for PBXProject "Temio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9AE8549CF575C9BA1429DA2C /* Debug */,
+				7A8255A9632BA20BADF2BB56 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		279134CCB924F96516677246 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A7B9E62F296668FFE5670AA9 /* TemioCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TemioCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5838248A2B897438510BB7E6 /* Project object */;
+}
