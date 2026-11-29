@@ -11,16 +11,10 @@ struct RootTabView: View {
         DiscoverView()
       }
       Tab("カレンダー", systemImage: "calendar") {
-        FeaturePlaceholderView(
-          title: "カレンダー",
-          systemImage: "calendar",
-          message: "Phase 3 で実装予定です。")
+        CalendarView()
       }
       Tab("ジャーナル", systemImage: "book") {
-        FeaturePlaceholderView(
-          title: "ジャーナル",
-          systemImage: "book",
-          message: "Phase 3 で実装予定です。")
+        JournalView()
       }
     }
   }
