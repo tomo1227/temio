@@ -7,7 +7,8 @@ let package = Package(
   platforms: [.iOS(.v27), .macOS(.v27)],
   products: [
     .library(name: "TemioCore", targets: ["TemioCore"])
-  ],  targets: [
+  ],
+  targets: [
     .target(name: "TemioCore"),
     .target(
       name: "Temio",

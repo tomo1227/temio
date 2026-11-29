@@ -15,7 +15,7 @@ struct TemioApp: App {
 
   var body: some Scene {
     WindowGroup {
-      Text("Temio")
+      RootTabView()
     }
     .modelContainer(container)
   }
