@@ -3,17 +3,14 @@ import PackageDescription
 
 let package = Package(
   name: "Temio",
-  defaultLocalization: "en",
-  platforms: [.macOS(.v27), .iOS(.v27)],
+  defaultLocalization: "ja",
+  platforms: [.iOS(.v27), .macOS(.v27)],
   products: [
-    .library(name: "TemioCore", targets: ["TemioCore"]),
-    .library(name: "TemioExport", targets: ["TemioExport"]),
-    .executable(name: "TemioDesktop", targets: ["TemioApp"]),
+    .library(name: "TemioCore", targets: ["TemioCore"])
   ],
   targets: [
     .target(name: "TemioCore"),
-    .target(name: "TemioExport", dependencies: ["TemioCore"]),
-    .executableTarget(name: "TemioApp", dependencies: ["TemioCore", "TemioExport"]),
-    .testTarget(name: "TemioCoreTests", dependencies: ["TemioCore", "TemioExport"]),
+    .executableTarget(name: "TemioApp", dependencies: ["TemioCore"]),
+    .testTarget(name: "TemioCoreTests", dependencies: ["TemioCore"]),
   ]
 )
