@@ -5,10 +5,7 @@ struct RootTabView: View {
   var body: some View {
     TabView {
       Tab("地図", systemImage: "map") {
-        FeaturePlaceholderView(
-          title: "地図",
-          systemImage: "map",
-          message: "Phase 2 で実装予定です。")
+        MapView()
       }
       Tab("Discover", systemImage: "sparkles.rectangle.stack") {
         DiscoverView()

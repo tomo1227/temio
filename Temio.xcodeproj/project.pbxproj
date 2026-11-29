@@ -14,7 +14,10 @@
 		39E2FF61B53ADFA458C1C77B /* LocationDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F8399FBC3C29A6AABFE7EA1 /* LocationDetailView.swift */; };
 		60310F9E2C5231D4FBC0D47D /* LocationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90768E6C8827EEB26F2767C8 /* LocationCard.swift */; };
 		67FCEA3B2ED14BE3280006FB /* TemioTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F1334C893C2F66A3428736 /* TemioTypography.swift */; };
+		7A5DA061CC6255E5BD4254E6 /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D7FA52559C75B0249CFB5A /* MapView.swift */; };
+		8091EC599CABF94BB7FA8DBD /* FlowChips.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1681E498E9F71C42FCC1697F /* FlowChips.swift */; };
 		80A1E6BDC71B6B7F14E2ABB6 /* TagPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD172F6BF23F35FC294E4E15 /* TagPickerView.swift */; };
+		8800E879C2593B063E8F652F /* MapFilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C685CFDBDEB807F02B0B99CC /* MapFilterSheet.swift */; };
 		8A2BFF38EF2E63BA0FC9EBE0 /* LocationFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 824F9250805A2CE7DDCD4565 /* LocationFormView.swift */; };
 		A3A69445DFFD7A579BAD46CD /* TemioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FC401E69FA50F50E2C751B1 /* TemioApp.swift */; };
 		AB1F07B432C1190D7A152416 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2CE034B23CBC1EBC9F86418 /* RootTabView.swift */; };
@@ -25,6 +28,8 @@
 
 /* Begin PBXFileReference section */
 		14E6D254E1EC669C4FC8CBE3 /* LocationCategoryStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationCategoryStyle.swift; sourceTree = "<group>"; };
+		1681E498E9F71C42FCC1697F /* FlowChips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowChips.swift; sourceTree = "<group>"; };
+		28D7FA52559C75B0249CFB5A /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
 		2AA38F4BADE9581E76776FAB /* FeaturePlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturePlaceholderView.swift; sourceTree = "<group>"; };
 		2AA492C03B3CA153511F54BD /* Temio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Temio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3FC401E69FA50F50E2C751B1 /* TemioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioApp.swift; sourceTree = "<group>"; };
@@ -38,6 +43,7 @@
 		B7F1334C893C2F66A3428736 /* TemioTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioTypography.swift; sourceTree = "<group>"; };
 		C340E89E3A4A81B14DF4963D /* temio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = temio; path = .; sourceTree = SOURCE_ROOT; };
 		C494229067416082EB54B106 /* CategoryDisplayNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryDisplayNames.swift; sourceTree = "<group>"; };
+		C685CFDBDEB807F02B0B99CC /* MapFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapFilterSheet.swift; sourceTree = "<group>"; };
 		FD172F6BF23F35FC294E4E15 /* TagPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagPickerView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -63,6 +69,15 @@
 			path = Locations;
 			sourceTree = "<group>";
 		};
+		43C91CC48A7B19D5DF069C44 /* Map */ = {
+			isa = PBXGroup;
+			children = (
+				C685CFDBDEB807F02B0B99CC /* MapFilterSheet.swift */,
+				28D7FA52559C75B0249CFB5A /* MapView.swift */,
+			);
+			path = Map;
+			sourceTree = "<group>";
+		};
 		453B922E44CF87C99968780C /* Features */ = {
 			isa = PBXGroup;
 			children = (
@@ -70,6 +85,7 @@
 				B2CE034B23CBC1EBC9F86418 /* RootTabView.swift */,
 				4B6D40897B9CD4FB037D534A /* Discover */,
 				1FEB866EAEFC308B40CFDD71 /* Locations */,
+				43C91CC48A7B19D5DF069C44 /* Map */,
 				A6C079BC57BB78C1E3ADC72F /* Schedules */,
 			);
 			path = Features;
@@ -87,6 +103,7 @@
 			isa = PBXGroup;
 			children = (
 				C494229067416082EB54B106 /* CategoryDisplayNames.swift */,
+				1681E498E9F71C42FCC1697F /* FlowChips.swift */,
 				90768E6C8827EEB26F2767C8 /* LocationCard.swift */,
 				14E6D254E1EC669C4FC8CBE3 /* LocationCategoryStyle.swift */,
 				B5607342487FF8E21E4345B8 /* TemioTheme.swift */,
@@ -201,10 +218,13 @@
 				B120A5344496211B723D3599 /* CategoryDisplayNames.swift in Sources */,
 				3875D54D08E08312047A20A6 /* DiscoverView.swift in Sources */,
 				33A96110027E324E1990DA9C /* FeaturePlaceholderView.swift in Sources */,
+				8091EC599CABF94BB7FA8DBD /* FlowChips.swift in Sources */,
 				60310F9E2C5231D4FBC0D47D /* LocationCard.swift in Sources */,
 				308A81FA23972957C7CE4B4E /* LocationCategoryStyle.swift in Sources */,
 				39E2FF61B53ADFA458C1C77B /* LocationDetailView.swift in Sources */,
 				8A2BFF38EF2E63BA0FC9EBE0 /* LocationFormView.swift in Sources */,
+				8800E879C2593B063E8F652F /* MapFilterSheet.swift in Sources */,
+				7A5DA061CC6255E5BD4254E6 /* MapView.swift in Sources */,
 				AB1F07B432C1190D7A152416 /* RootTabView.swift in Sources */,
 				CC0EC548C91E2C5AA6863E14 /* ScheduleRow.swift in Sources */,
 				80A1E6BDC71B6B7F14E2ABB6 /* TagPickerView.swift in Sources */,
