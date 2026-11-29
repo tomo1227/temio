@@ -19,6 +19,7 @@
 		A3A69445DFFD7A579BAD46CD /* TemioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FC401E69FA50F50E2C751B1 /* TemioApp.swift */; };
 		AB1F07B432C1190D7A152416 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2CE034B23CBC1EBC9F86418 /* RootTabView.swift */; };
 		B120A5344496211B723D3599 /* CategoryDisplayNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = C494229067416082EB54B106 /* CategoryDisplayNames.swift */; };
+		CC0EC548C91E2C5AA6863E14 /* ScheduleRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D91D43D3EA60182BD8E10B9 /* ScheduleRow.swift */; };
 		FE694E4DD8C5A75ECF626EA2 /* TemioTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5607342487FF8E21E4345B8 /* TemioTheme.swift */; };
 /* End PBXBuildFile section */
 
@@ -27,6 +28,7 @@
 		2AA38F4BADE9581E76776FAB /* FeaturePlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturePlaceholderView.swift; sourceTree = "<group>"; };
 		2AA492C03B3CA153511F54BD /* Temio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Temio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3FC401E69FA50F50E2C751B1 /* TemioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioApp.swift; sourceTree = "<group>"; };
+		4D91D43D3EA60182BD8E10B9 /* ScheduleRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleRow.swift; sourceTree = "<group>"; };
 		5F8399FBC3C29A6AABFE7EA1 /* LocationDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationDetailView.swift; sourceTree = "<group>"; };
 		824F9250805A2CE7DDCD4565 /* LocationFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationFormView.swift; sourceTree = "<group>"; };
 		90768E6C8827EEB26F2767C8 /* LocationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationCard.swift; sourceTree = "<group>"; };
@@ -68,6 +70,7 @@
 				B2CE034B23CBC1EBC9F86418 /* RootTabView.swift */,
 				4B6D40897B9CD4FB037D534A /* Discover */,
 				1FEB866EAEFC308B40CFDD71 /* Locations */,
+				A6C079BC57BB78C1E3ADC72F /* Schedules */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -90,6 +93,14 @@
 				B7F1334C893C2F66A3428736 /* TemioTypography.swift */,
 			);
 			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		A6C079BC57BB78C1E3ADC72F /* Schedules */ = {
+			isa = PBXGroup;
+			children = (
+				4D91D43D3EA60182BD8E10B9 /* ScheduleRow.swift */,
+			);
+			path = Schedules;
 			sourceTree = "<group>";
 		};
 		AF7302A8FE060C14698F3DFA /* Packages */ = {
@@ -195,6 +206,7 @@
 				39E2FF61B53ADFA458C1C77B /* LocationDetailView.swift in Sources */,
 				8A2BFF38EF2E63BA0FC9EBE0 /* LocationFormView.swift in Sources */,
 				AB1F07B432C1190D7A152416 /* RootTabView.swift in Sources */,
+				CC0EC548C91E2C5AA6863E14 /* ScheduleRow.swift in Sources */,
 				80A1E6BDC71B6B7F14E2ABB6 /* TagPickerView.swift in Sources */,
 				A3A69445DFFD7A579BAD46CD /* TemioApp.swift in Sources */,
 				FE694E4DD8C5A75ECF626EA2 /* TemioTheme.swift in Sources */,

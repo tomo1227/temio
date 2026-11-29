@@ -8,6 +8,15 @@ struct LocationDetailView: View {
   @Environment(\.modelContext) private var modelContext
   @State private var isEditing = false
 
+  /// 開始日時の新しい順に並べた撮影予定。キャンセル済みは末尾に回す。
+  private var visibleSchedules: [Schedule] {
+    location.schedules.sorted { lhs, rhs in
+      if lhs.status == .canceled && rhs.status != .canceled { return false }
+      if lhs.status != .canceled && rhs.status == .canceled { return true }
+      return lhs.startsAt > rhs.startsAt
+    }
+  }
+
   var body: some View {
     List {
       Section {
@@ -15,7 +24,7 @@ struct LocationDetailView: View {
           HStack {
             Image(systemName: location.category.style.symbol)
               .foregroundStyle(location.category.style.tint)
-            Text(location.category.rawValue)
+            Text(location.category.displayName)
           }
           .font(TemioTypography.caption)
           if let address = location.address, !address.isEmpty {
@@ -59,6 +68,16 @@ struct LocationDetailView: View {
                   .foregroundStyle(.secondary)
               }
             }
+          }
+        }
+      }
+      Section("撮影予定") {
+        if visibleSchedules.isEmpty {
+          Text("撮影予定はまだありません")
+            .foregroundStyle(.secondary)
+        } else {
+          ForEach(visibleSchedules) { schedule in
+            ScheduleRow(schedule: schedule)
           }
         }
       }
