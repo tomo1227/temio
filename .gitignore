@@ -6,6 +6,7 @@ xcuserdata/
 /DerivedData/
 .build/
 .swiftpm/
+.vscode/launch.json
 
 # Local dependencies, credentials, and generated files
 node_modules/
