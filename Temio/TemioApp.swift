@@ -11,7 +11,6 @@ struct TemioApp: App {
       for: Location.self, Visit.self, Schedule.self, Tag.self, EnvironmentalCondition.self,
       Source.self, Photo.self, WeatherForecast.self, TidePrediction.self, TideEvent.self
     )
-    Self.ingestSharedEntries(context: container.mainContext)
   }
 
   /// Share Extension が App Group に積んだエントリを Inbox の Source に取り込む。
@@ -38,6 +37,9 @@ struct TemioApp: App {
           WeatherKitWeatherService(modelContainer: container)
         )
         .environment(\.tideService, MsilTideService(apiKey: ""))
+        .task {
+          Self.ingestSharedEntries(context: container.mainContext)
+        }
     }
     .modelContainer(container)
   }

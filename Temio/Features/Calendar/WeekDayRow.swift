@@ -39,10 +39,18 @@ struct WeekDayRow: View {
       }
 
       ForEach(schedules) { schedule in
-        scheduleLine(schedule)
+        itemLine(dotTint: schedule.status.tint, locationName: schedule.location.name) {
+          Text(schedule.startsAt, format: .dateTime.hour().minute())
+            .font(TemioTypography.caption)
+            .foregroundStyle(.secondary)
+        }
       }
       ForEach(visits) { visit in
-        visitLine(visit)
+        itemLine(dotTint: .accentColor, locationName: visit.location.name) {
+          Image(systemName: "camera.fill")
+            .font(TemioTypography.caption)
+            .foregroundStyle(.secondary)
+        }
       }
     }
     .padding(TemioTheme.Spacing.tight)
@@ -54,42 +62,21 @@ struct WeekDayRow: View {
     .contentShape(Rectangle())
   }
 
-  private func scheduleLine(_ schedule: Schedule) -> some View {
+  /// 撮影予定と訪問で共通の行。ドット色と末尾の表示内容だけが異なる。
+  private func itemLine(
+    dotTint: Color,
+    locationName: String,
+    @ViewBuilder trailing: () -> some View
+  ) -> some View {
     HStack(spacing: TemioTheme.Spacing.tight / 2) {
       Circle()
-        .fill(statusTint(schedule.status))
+        .fill(dotTint)
         .frame(width: 6, height: 6)
-      Text(schedule.location.name)
+      Text(locationName)
         .font(TemioTypography.caption)
         .lineLimit(1)
       Spacer()
-      Text(schedule.startsAt, format: .dateTime.hour().minute())
-        .font(TemioTypography.caption)
-        .foregroundStyle(.secondary)
-    }
-  }
-
-  private func visitLine(_ visit: Visit) -> some View {
-    HStack(spacing: TemioTheme.Spacing.tight / 2) {
-      Circle()
-        .fill(Color.accentColor)
-        .frame(width: 6, height: 6)
-      Text(visit.location.name)
-        .font(TemioTypography.caption)
-        .lineLimit(1)
-      Spacer()
-      Image(systemName: "camera.fill")
-        .font(TemioTypography.caption)
-        .foregroundStyle(.secondary)
-    }
-  }
-
-  private func statusTint(_ status: ScheduleStatus) -> Color {
-    switch status {
-    case .wantToGo: .pink
-    case .planned: .blue
-    case .completed: .green
-    case .canceled: .secondary
+      trailing()
     }
   }
 }

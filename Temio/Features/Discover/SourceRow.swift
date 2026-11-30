@@ -6,9 +6,10 @@ struct SourceRow: View {
   let source: Source
 
   private var displayTitle: String {
-    source.title?.isEmpty == false
-      ? source.title!
-      : source.url.absoluteString
+    guard let title = source.title, !title.isEmpty else {
+      return source.url.absoluteString
+    }
+    return title
   }
 
   var body: some View {

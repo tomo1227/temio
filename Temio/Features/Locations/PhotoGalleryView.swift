@@ -22,10 +22,12 @@ struct PhotoGalleryView: View {
         ScrollView(.horizontal, showsIndicators: false) {
           LazyHStack(spacing: TemioTheme.Spacing.tight / 2) {
             ForEach(photoAssets) { photo in
-              PhotoThumbnailView(assetIdentifier: photo.assetIdentifier!)
-                .frame(width: 96, height: 96)
-                .clipShape(RoundedRectangle(cornerRadius: TemioTheme.CornerRadius.chip))
-                .accessibilityLabel(photo.caption ?? "撮影写真")
+              if let assetIdentifier = photo.assetIdentifier {
+                PhotoThumbnailView(assetIdentifier: assetIdentifier)
+                  .frame(width: 96, height: 96)
+                  .clipShape(RoundedRectangle(cornerRadius: TemioTheme.CornerRadius.chip))
+                  .accessibilityLabel(photo.caption ?? "撮影写真")
+              }
             }
           }
         }

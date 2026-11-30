@@ -20,9 +20,9 @@ struct JournalView: View {
   }
 
   /// 年ごとにグループ化した訪問記録。新しい年から順に並ぶ。
-  private var yearGroups: [(year: Int, visits: [Visit])] {
+  private func yearGroups(from visits: [Visit]) -> [(year: Int, visits: [Visit])] {
     let calendar = Calendar.current
-    let grouped = Dictionary(grouping: filtered) { visit in
+    let grouped = Dictionary(grouping: visits) { visit in
       calendar.component(.year, from: visit.visitedAt)
     }
     return
@@ -34,7 +34,8 @@ struct JournalView: View {
   var body: some View {
     NavigationStack {
       Group {
-        if filtered.isEmpty {
+        let filteredVisits = filtered
+        if filteredVisits.isEmpty {
           if searchText.isEmpty {
             ContentUnavailableView(
               "訪問記録がありません",
@@ -46,7 +47,7 @@ struct JournalView: View {
           }
         } else {
           List {
-            ForEach(yearGroups, id: \.year) { group in
+            ForEach(yearGroups(from: filteredVisits), id: \.year) { group in
               Section("\(String(group.year))年") {
                 ForEach(group.visits) { visit in
                   NavigationLink {

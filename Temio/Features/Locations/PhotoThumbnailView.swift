@@ -41,7 +41,8 @@
         ).firstObject
       else { return }
       let options = PHImageRequestOptions()
-      options.deliveryMode = .opportunistic
+      options.deliveryMode = .highQualityFormat
+      options.resizeMode = .fast
       options.isNetworkAccessAllowed = false
       PHImageManager.default().requestImage(
         for: asset,

@@ -26,11 +26,7 @@ struct LocationCard: View {
         ScrollView(.horizontal, showsIndicators: false) {
           HStack(spacing: TemioTheme.Spacing.tight / 2) {
             ForEach(location.tags) { tag in
-              Text(tag.name)
-                .font(TemioTypography.caption)
-                .padding(.horizontal, TemioTheme.Spacing.tight)
-                .padding(.vertical, 4)
-                .background(Capsule().fill(.quaternary))
+              TagChip(name: tag.name)
             }
           }
         }

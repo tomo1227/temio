@@ -64,14 +64,7 @@ struct MonthDayCell: View {
   private var statusDots: some View {
     // 件数のみを既定で示し、詳細は選択パネルに任せる。
     Circle()
-      .fill(statusTint)
+      .fill(scheduleCount > 0 ? Color.accentColor : .clear)
       .frame(width: 5, height: 5)
-  }
-
-  private var statusTint: Color {
-    switch scheduleCount {
-    case 0: .clear
-    default: .accentColor
-    }
   }
 }

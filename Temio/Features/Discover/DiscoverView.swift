@@ -10,8 +10,6 @@ struct InboxPromotionItem: Identifiable {
 
 /// Discover タブ: 登録済みスポット一覧と Inbox（未整理の共有情報）。
 struct DiscoverView: View {
-  init() {}
-
   @Environment(\.modelContext) private var modelContext
   @Query(sort: \Location.name) private var locations: [Location]
   @Query(
@@ -36,10 +34,11 @@ struct DiscoverView: View {
   var body: some View {
     NavigationStack {
       Group {
-        if filtered.isEmpty && inboxSources.isEmpty {
+        let filteredLocations = filtered
+        if filteredLocations.isEmpty && inboxSources.isEmpty {
           ContentUnavailableView.search(text: searchText)
         } else {
-          inboxList
+          inboxList(filteredLocations)
         }
       }
       .navigationTitle("Discover")
@@ -72,10 +71,10 @@ struct DiscoverView: View {
     }
   }
 
-  private var inboxList: some View {
+  private func inboxList(_ filteredLocations: [Location]) -> some View {
     List {
       Section {
-        ForEach(filtered) { location in
+        ForEach(filteredLocations) { location in
           NavigationLink(value: location) {
             LocationCard(location: location)
               .listRowInsets(EdgeInsets())

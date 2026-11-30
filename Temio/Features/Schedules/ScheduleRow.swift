@@ -12,8 +12,8 @@ struct ScheduleRow: View {
           .font(TemioTypography.caption)
           .padding(.horizontal, TemioTheme.Spacing.tight)
           .padding(.vertical, 2)
-          .background(Capsule().fill(statusTint.opacity(0.18)))
-          .foregroundStyle(statusTint)
+          .background(Capsule().fill(schedule.status.tint.opacity(0.18)))
+          .foregroundStyle(schedule.status.tint)
         Spacer()
       }
       periodText
@@ -23,15 +23,6 @@ struct ScheduleRow: View {
           .font(TemioTypography.caption)
           .foregroundStyle(.secondary)
       }
-    }
-  }
-
-  private var statusTint: Color {
-    switch schedule.status {
-    case .wantToGo: .pink
-    case .planned: .blue
-    case .completed: .green
-    case .canceled: .secondary
     }
   }
 

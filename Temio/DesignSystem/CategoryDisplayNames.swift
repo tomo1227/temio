@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 import TemioCore
 
 /// カテゴリの日本語表示名。
@@ -24,6 +24,16 @@ extension ScheduleStatus {
     case .planned: "予定"
     case .completed: "完了"
     case .canceled: "キャンセル"
+    }
+  }
+
+  /// ステータスを表すアクセント色。行・チップ・シートで共通。
+  public var tint: Color {
+    switch self {
+    case .wantToGo: .pink
+    case .planned: .blue
+    case .completed: .green
+    case .canceled: .secondary
     }
   }
 }
