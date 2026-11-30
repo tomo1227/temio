@@ -2,8 +2,8 @@ import SwiftData
 import SwiftUI
 import TemioCore
 
-/// 地図の表示条件を絞り込むシート。SpotFilter を組み立てて親画面へ返す。
-struct MapFilterSheet: View {
+/// カレンダー・地図で共通の表示条件を絞り込むシート。SpotFilter を組み立てて親画面へ返す。
+struct SpotFilterSheet: View {
   @Binding var filter: SpotFilter
   @Query(sort: \Tag.name) private var allTags: [Tag]
   @Environment(\.dismiss) private var dismiss
@@ -93,7 +93,7 @@ struct MapFilterSheet: View {
         chip(
           Text(status.displayName),
           isSelected: filter.scheduleStatuses.contains(status),
-          tint: statusTint(status)
+          tint: status.tint
         ) {
           toggleStatus(status)
         }
@@ -162,19 +162,10 @@ struct MapFilterSheet: View {
       filter.scheduleStatuses.insert(status)
     }
   }
-
-  private func statusTint(_ status: ScheduleStatus) -> Color {
-    switch status {
-    case .wantToGo: .pink
-    case .planned: .blue
-    case .completed: .green
-    case .canceled: .secondary
-    }
-  }
 }
 
+/// フィルタで選べる年。データに存在しない年も選択できるよう前後 2 年を含める。
 private enum AvailableYears {
-  /// フィルタで選べる年。データに存在しない年も選択できるよう前後 2 年を含める。
   static var current: [Int] {
     let thisYear = Calendar.current.component(.year, from: .now)
     return Array((thisYear - 2)...(thisYear + 2))

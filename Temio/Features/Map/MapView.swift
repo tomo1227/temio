@@ -11,7 +11,8 @@ struct MapView: View {
   @State private var isShowingFilter = false
   @State private var isAddingLocation = false
   @State private var cameraPosition: MapCameraPosition = .automatic
-  @State private var mapCenterCoordinate = CLLocationCoordinate2D()
+  /// 地図カメラの中心。ジェスチャ中の body 再評価を避けるため Observable にしない。
+  @State private var cameraCenter = CameraCenter()
 
   /// フィルタを適用した表示対象のスポット。
   private var visibleLocations: [Location] {
@@ -49,7 +50,7 @@ struct MapView: View {
         }
       }
       .onMapCameraChange { context in
-        mapCenterCoordinate = context.camera.centerCoordinate
+        cameraCenter.coordinate = context.camera.centerCoordinate
       }
       .safeAreaInset(edge: .bottom) {
         if let selectedLocation {
@@ -77,15 +78,20 @@ struct MapView: View {
         }
       }
       .sheet(isPresented: $isShowingFilter) {
-        MapFilterSheet(filter: $filter)
+        SpotFilterSheet(filter: $filter)
       }
       .sheet(isPresented: $isAddingLocation) {
         NavigationStack {
-          LocationFormView(location: nil, initialCoordinate: mapCenterCoordinate)
+          LocationFormView(location: nil, initialCoordinate: cameraCenter.coordinate)
         }
         .presentationDetents([.large])
       }
     }
+  }
+
+  /// @State で保持するが Observation の追跡対象外とするホルダー。
+  private final class CameraCenter {
+    var coordinate = CLLocationCoordinate2D()
   }
 
   /// 有効なフィルタ条件の数を示すバッジ。
