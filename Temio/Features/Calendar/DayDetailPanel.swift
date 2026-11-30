@@ -2,6 +2,22 @@ import SwiftData
 import SwiftUI
 import TemioCore
 
+/// 天文計算の対象地点。既定地点か、この日の予定・訪問が紐づくスポット。
+@MainActor
+private struct DayLocation {
+  let latitude: Double
+  let longitude: Double
+  let name: String?
+  let isDefault: Bool
+
+  static let `default` = DayLocation(
+    latitude: NaturalInfoModel.defaultLocation.latitude,
+    longitude: NaturalInfoModel.defaultLocation.longitude,
+    name: nil,
+    isDefault: true
+  )
+}
+
 /// 選択した日の予定・訪問詳細パネル（月表示の下部に表示）。
 struct DayDetailPanel: View {
   let day: Date
@@ -14,19 +30,12 @@ struct DayDetailPanel: View {
   @State private var naturalInfo = NaturalInfo.empty(
     locationName: nil, isDefaultLocation: true
   )
+  /// 日付をまたいで再利用するため保持する（NaturalInfoModel が日別の結果をキャッシュする）。
+  @State private var naturalInfoModel: NaturalInfoModel?
   @Environment(\.astronomyService) private var astronomyService
   @Environment(\.weatherService) private var weatherService
 
   private var calendar: Calendar { Calendar.current }
-
-  private var naturalInfoModel: NaturalInfoModel {
-    NaturalInfoModel(
-      initialInfo: naturalInfo,
-      astronomyService: astronomyService,
-      weatherService: weatherService,
-      calendar: calendar
-    )
-  }
 
   var body: some View {
     VStack(alignment: .leading, spacing: TemioTheme.Spacing.tight / 2) {
@@ -100,7 +109,18 @@ struct DayDetailPanel: View {
 
   private func loadNaturalInfo() async {
     let target = dayLocation
-    let model = naturalInfoModel
+    let model: NaturalInfoModel
+    if let naturalInfoModel {
+      model = naturalInfoModel
+    } else {
+      model = NaturalInfoModel(
+        initialInfo: naturalInfo,
+        astronomyService: astronomyService,
+        weatherService: weatherService,
+        calendar: calendar
+      )
+      naturalInfoModel = model
+    }
     await model.load(
       day: day,
       latitude: target.latitude,
@@ -112,21 +132,16 @@ struct DayDetailPanel: View {
   }
 
   /// この日の予定・訪問から計算対象地点を決める。なければ既定地点（東京）。
-  private var dayLocation: (latitude: Double, longitude: Double, name: String?, isDefault: Bool) {
+  private var dayLocation: DayLocation {
     if let location = schedules.first?.location ?? visits.first?.location {
-      return (
-        location.latitude,
-        location.longitude,
-        location.name,
-        false
+      return .init(
+        latitude: location.latitude,
+        longitude: location.longitude,
+        name: location.name,
+        isDefault: false
       )
     }
-    return (
-      NaturalInfoModel.defaultLocation.latitude,
-      NaturalInfoModel.defaultLocation.longitude,
-      nil,
-      true
-    )
+    return .default
   }
 
   private var dayInterval: DateInterval? {
@@ -136,13 +151,7 @@ struct DayDetailPanel: View {
   private var schedules: [Schedule] {
     guard let dayInterval else { return [] }
     return allSchedules.filter { schedule in
-      guard !filter.hidesCompletedSchedules || schedule.status != .completed else {
-        return false
-      }
-      if !filter.scheduleStatuses.isEmpty && !filter.scheduleStatuses.contains(schedule.status) {
-        return false
-      }
-      return schedule.startsAt < dayInterval.end && schedule.endsAt > dayInterval.start
+      schedule.startsAt < dayInterval.end && schedule.endsAt > dayInterval.start
     }
   }
 

@@ -96,6 +96,16 @@ public struct SpotFilter: Equatable, Sendable {
     visibleSchedules(of: location, in: dateRange)
   }
 
+  /// 特定の日で表示すべき撮影予定。日またぎの予定も含む（要件 §3.9）。
+  public func visibleSchedules(of location: Location, on day: Date, calendar: Calendar = .current)
+    -> [Schedule]
+  {
+    guard let dayInterval = calendar.dateInterval(of: .day, for: day) else { return [] }
+    return visibleSchedules(of: location, in: nil).filter { schedule in
+      schedule.startsAt < dayInterval.end && schedule.endsAt > dayInterval.start
+    }
+  }
+
   private func visibleSchedules(of location: Location, in dateRange: DateRange?) -> [Schedule] {
     location.schedules.filter { schedule in
       guard !hidesCompletedSchedules || schedule.status != .completed else { return false }
