@@ -24,37 +24,7 @@ struct LocationDetailView: View {
   var body: some View {
     List {
       Section {
-        VStack(alignment: .leading, spacing: TemioTheme.Spacing.tight) {
-          HStack {
-            Image(systemName: location.category.style.symbol)
-              .foregroundStyle(location.category.style.tint)
-            Text(location.category.displayName)
-          }
-          .font(TemioTypography.caption)
-          if let address = location.address, !address.isEmpty {
-            Text(address)
-              .font(TemioTypography.body)
-          }
-          if let bestSeason = bestSeasonText {
-            Label(bestSeason, systemImage: "leaf")
-              .font(TemioTypography.caption)
-              .foregroundStyle(.pink)
-          }
-          if !location.tags.isEmpty {
-            ScrollView(.horizontal, showsIndicators: false) {
-              HStack(spacing: TemioTheme.Spacing.tight / 2) {
-                ForEach(location.tags) { tag in
-                  Text(tag.name)
-                    .font(TemioTypography.caption)
-                    .padding(.horizontal, TemioTheme.Spacing.tight)
-                    .padding(.vertical, 4)
-                    .background(Capsule().fill(.quaternary))
-                }
-              }
-            }
-          }
-        }
-        .padding(.vertical, TemioTheme.Spacing.tight / 2)
+        LocationSummarySection(location: location)
       }
       if let memo = location.memo, !memo.isEmpty {
         Section("メモ") {
@@ -69,69 +39,28 @@ struct LocationDetailView: View {
       }
       if let source = location.source {
         Section("共有元・参考画像") {
-          if let previewURL = source.previewImageURL, let caption = source.title {
-            VStack(alignment: .leading, spacing: TemioTheme.Spacing.tight / 2) {
-              Text(caption)
-                .font(TemioTypography.body)
-              AsyncImage(url: previewURL) { phase in
-                switch phase {
-                case .success(let image):
-                  image
-                    .resizable()
-                    .scaledToFill()
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 180)
-                    .clipShape(RoundedRectangle(cornerRadius: TemioTheme.CornerRadius.chip))
-                case .empty:
-                  ZStack {
-                    Rectangle().fill(.quaternary)
-                    ProgressView()
-                  }
-                  .frame(height: 180)
-                  .clipShape(RoundedRectangle(cornerRadius: TemioTheme.CornerRadius.chip))
-                case .failure:
-                  Label("読み込めません", systemImage: "wifi.exclamationmark")
-                    .font(TemioTypography.caption)
-                    .foregroundStyle(.secondary)
-                @unknown default:
-                  EmptyView()
-                }
-              }
-            }
-          }
+          SourcePreviewSection(source: source)
           Link(destination: source.url) {
-            Label(source.title ?? source.url.absoluteString, systemImage: "link")
-              .font(TemioTypography.caption)
-              .lineLimit(1)
+            Label(
+              source.title.flatMap { $0.isEmpty ? nil : $0 }
+                ?? source.url.absoluteString,
+              systemImage: "link"
+            )
+            .font(TemioTypography.caption)
+            .lineLimit(1)
           }
         }
       }
       Section {
-        if location.visits.isEmpty {
-          Text("まだ訪問記録がありません")
-            .foregroundStyle(.secondary)
-        } else {
-          ForEach(location.visits.sorted(by: { $0.visitedAt > $1.visitedAt })) { visit in
-            Button {
-              visitToEdit = visit
-            } label: {
-              VisitRow(visit: visit)
-            }
-            .buttonStyle(.plain)
-          }
+        VisitsSection(visits: location.visits.sorted(by: { $0.visitedAt > $1.visitedAt })) {
+          visit in
+          visitToEdit = visit
         }
       } header: {
         Text("訪問履歴")
       }
       Section {
-        if visibleSchedules.isEmpty {
-          Text("撮影予定はまだありません")
-            .foregroundStyle(.secondary)
-        } else {
-          ForEach(visibleSchedules) { schedule in
-            ScheduleRow(schedule: schedule)
-          }
-        }
+        SchedulesSection(schedules: visibleSchedules)
       } header: {
         Text("撮影予定")
       }
@@ -225,5 +154,125 @@ struct LocationDetailView: View {
       launchOptions: [
         MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeDefault
       ])
+  }
+}
+
+/// スポットの基本情報（カテゴリ・住所・ベストシーズン・タグ）。
+private struct LocationSummarySection: View {
+  let location: Location
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: TemioTheme.Spacing.tight) {
+      HStack {
+        Image(systemName: location.category.style.symbol)
+          .foregroundStyle(location.category.style.tint)
+        Text(location.category.displayName)
+      }
+      .font(TemioTypography.caption)
+      if let address = location.address, !address.isEmpty {
+        Text(address)
+          .font(TemioTypography.body)
+      }
+      if let bestSeason = bestSeasonText {
+        Label(bestSeason, systemImage: "leaf")
+          .font(TemioTypography.caption)
+          .foregroundStyle(.pink)
+      }
+      if !location.tags.isEmpty {
+        ScrollView(.horizontal, showsIndicators: false) {
+          HStack(spacing: TemioTheme.Spacing.tight / 2) {
+            ForEach(location.tags) { tag in
+              TagChip(name: tag.name)
+            }
+          }
+        }
+      }
+    }
+    .padding(.vertical, TemioTheme.Spacing.tight / 2)
+  }
+
+  /// ベストシーズンの表示テキスト（例: 4月1日 – 4月30日）。
+  private var bestSeasonText: String? {
+    guard let start = location.bestSeasonStart, let end = location.bestSeasonEnd else {
+      return nil
+    }
+    let format = Date.FormatStyle(date: .abbreviated, time: .omitted)
+    return "\(start.formatted(format)) – \(end.formatted(format))"
+  }
+}
+
+/// 共有元のプレビュー画像（タイトルがある場合のみ表示）。
+private struct SourcePreviewSection: View {
+  let source: Source
+
+  var body: some View {
+    if let previewURL = source.previewImageURL, let caption = source.title {
+      VStack(alignment: .leading, spacing: TemioTheme.Spacing.tight / 2) {
+        Text(caption)
+          .font(TemioTypography.body)
+        AsyncImage(url: previewURL) { phase in
+          switch phase {
+          case .success(let image):
+            image
+              .resizable()
+              .scaledToFill()
+              .frame(maxWidth: .infinity)
+              .frame(height: 180)
+              .clipShape(RoundedRectangle(cornerRadius: TemioTheme.CornerRadius.chip))
+          case .empty:
+            ZStack {
+              Rectangle().fill(.quaternary)
+              ProgressView()
+            }
+            .frame(height: 180)
+            .clipShape(RoundedRectangle(cornerRadius: TemioTheme.CornerRadius.chip))
+          case .failure:
+            Label("読み込めません", systemImage: "wifi.exclamationmark")
+              .font(TemioTypography.caption)
+              .foregroundStyle(.secondary)
+          @unknown default:
+            EmptyView()
+          }
+        }
+      }
+    }
+  }
+}
+
+/// 訪問履歴セクション。各行はタップで編集シートを開く。
+private struct VisitsSection: View {
+  let visits: [Visit]
+  let onEdit: (Visit) -> Void
+
+  var body: some View {
+    if visits.isEmpty {
+      Text("まだ訪問記録がありません")
+        .foregroundStyle(.secondary)
+    } else {
+      ForEach(visits) { visit in
+        Button {
+          onEdit(visit)
+        } label: {
+          VisitRow(visit: visit)
+        }
+        .buttonStyle(.plain)
+      }
+    }
+  }
+}
+
+/// 撮影予定セクション。
+private struct SchedulesSection: View {
+  let schedules: [Schedule]
+
+  var body: some View {
+    if schedules.isEmpty {
+      Text("撮影予定はまだありません")
+        .foregroundStyle(.secondary)
+    } else {
+      ForEach(schedules) { schedule in
+        ScheduleRow(schedule: schedule)
+      }
+    }
   }
 }
