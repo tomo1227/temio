@@ -10,4 +10,6 @@ public enum TemioTypography {
   public static let body: Font = .system(.body)
   /// 日付・撮影条件などの補助情報
   public static let caption: Font = .system(.caption, weight: .medium)
+  /// バッジ・出典表記などの極小テキスト
+  public static let caption2: Font = .system(.caption2, weight: .medium)
 }

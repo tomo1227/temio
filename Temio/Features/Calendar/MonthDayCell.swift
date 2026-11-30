@@ -10,6 +10,7 @@ struct MonthDayCell: View {
   let isSelected: Bool
   let scheduleCount: Int
   let visitCount: Int
+  var moonPhase: MoonPhase?
 
   var body: some View {
     VStack(spacing: 2) {
@@ -25,6 +26,11 @@ struct MonthDayCell: View {
           Circle()
             .fill(Color.accentColor)
             .frame(width: 5, height: 5)
+        }
+        if let moonPhase {
+          Image(systemName: moonPhase.symbolName)
+            .font(.system(size: 7))
+            .foregroundStyle(.secondary)
         }
       }
       .frame(height: 7)

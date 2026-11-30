@@ -1,7 +1,7 @@
 import Foundation
 
 /// 潮汐予測のサービス境界。UI とデータ提供元（海しる API）を分離する。
-public protocol TideService {
+public protocol TideService: Sendable {
   /// 指定地点・指定日の潮汐イベント（満潮 / 干潮）を返す。
   /// 予測地点が未設定・API キー未設定など取得できない場合は空配列を返す。
   func tideEvents(

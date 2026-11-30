@@ -111,7 +111,7 @@ public struct LunarCalculator: Sendable {
 }
 
 /// 1 日分の月イベント。
-public struct MoonEvents {
+public struct MoonEvents: Sendable {
   /// 1 日の開始時刻。
   public let dayStart: Date
   /// 月の出時刻。上がらない日は nil。

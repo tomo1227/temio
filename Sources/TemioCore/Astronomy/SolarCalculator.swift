@@ -155,7 +155,7 @@ public struct SolarCalculator: Sendable {
 }
 
 /// 1 日分の太陽イベント。
-public struct SunEvents {
+public struct SunEvents: Sendable {
   /// 1 日の開始時刻。
   public let dayStart: Date
   /// 日の出時刻。昇らない日は nil。
@@ -171,7 +171,7 @@ public struct SunEvents {
 }
 
 /// 1 種の薄明の朝夕時刻。
-public struct TwilightEvents {
+public struct TwilightEvents: Sendable {
   /// 薄明開始（朝）時刻。
   public let morning: Date?
   /// 薄明終了（夕）時刻。

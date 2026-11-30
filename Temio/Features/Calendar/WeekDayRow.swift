@@ -8,6 +8,7 @@ struct WeekDayRow: View {
   let isToday: Bool
   let schedules: [Schedule]
   let visits: [Visit]
+  var moonPhase: MoonPhase?
 
   var body: some View {
     VStack(alignment: .leading, spacing: TemioTheme.Spacing.tight / 2) {
@@ -21,6 +22,12 @@ struct WeekDayRow: View {
             .padding(.vertical, 1)
             .background(Capsule().fill(Color.accentColor.opacity(0.2)))
             .foregroundStyle(Color.accentColor)
+        }
+        if let moonPhase {
+          Image(systemName: moonPhase.symbolName)
+            .font(TemioTypography.caption2)
+            .foregroundStyle(.secondary)
+            .accessibilityLabel("月相: \(moonPhase.japaneseName)")
         }
         Spacer()
       }

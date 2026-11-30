@@ -14,7 +14,7 @@ let package = Package(
       name: "Temio",
       dependencies: ["TemioCore"],
       path: "Temio",
-      sources: ["Features", "DesignSystem", "TemioApp.swift"]
+      sources: ["Features", "DesignSystem", "TemioApp.swift", "TemioServiceEnvironment.swift"]
     ),
     .testTarget(name: "TemioCoreTests", dependencies: ["TemioCore"]),
   ]

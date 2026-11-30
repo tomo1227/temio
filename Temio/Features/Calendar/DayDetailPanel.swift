@@ -11,8 +11,22 @@ struct DayDetailPanel: View {
   @Query(sort: \Visit.visitedAt) private var allVisits: [Visit]
   @State private var isShowingScheduleForm = false
   @State private var isShowingVisitForm = false
+  @State private var naturalInfo = NaturalInfo.empty(
+    locationName: nil, isDefaultLocation: true
+  )
+  @Environment(\.astronomyService) private var astronomyService
+  @Environment(\.weatherService) private var weatherService
 
   private var calendar: Calendar { Calendar.current }
+
+  private var naturalInfoModel: NaturalInfoModel {
+    NaturalInfoModel(
+      initialInfo: naturalInfo,
+      astronomyService: astronomyService,
+      weatherService: weatherService,
+      calendar: calendar
+    )
+  }
 
   var body: some View {
     VStack(alignment: .leading, spacing: TemioTheme.Spacing.tight / 2) {
@@ -56,6 +70,9 @@ struct DayDetailPanel: View {
         }
         .frame(maxHeight: 180)
       }
+
+      Divider()
+      NaturalInfoSection(info: naturalInfo)
     }
     .padding(TemioTheme.Spacing.edge)
     .background(.bar)
@@ -76,6 +93,40 @@ struct DayDetailPanel: View {
       }
       .presentationDetents([.large])
     }
+    .task(id: day) {
+      await loadNaturalInfo()
+    }
+  }
+
+  private func loadNaturalInfo() async {
+    let target = dayLocation
+    let model = naturalInfoModel
+    await model.load(
+      day: day,
+      latitude: target.latitude,
+      longitude: target.longitude,
+      locationName: target.name,
+      isDefaultLocation: target.isDefault
+    )
+    naturalInfo = model.info
+  }
+
+  /// この日の予定・訪問から計算対象地点を決める。なければ既定地点（東京）。
+  private var dayLocation: (latitude: Double, longitude: Double, name: String?, isDefault: Bool) {
+    if let location = schedules.first?.location ?? visits.first?.location {
+      return (
+        location.latitude,
+        location.longitude,
+        location.name,
+        false
+      )
+    }
+    return (
+      NaturalInfoModel.defaultLocation.latitude,
+      NaturalInfoModel.defaultLocation.longitude,
+      nil,
+      true
+    )
   }
 
   private var dayInterval: DateInterval? {

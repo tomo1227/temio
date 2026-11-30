@@ -144,7 +144,8 @@ struct CalendarView: View {
             isToday: calendar.isDateInToday(day),
             isSelected: selectedDay.map { calendar.isDate($0, inSameDayAs: day) } ?? false,
             scheduleCount: visibleSchedules(on: day).count,
-            visitCount: visibleVisits(on: day).count
+            visitCount: visibleVisits(on: day).count,
+            moonPhase: moonPhase(for: day)
           )
           .onTapGesture { selectedDay = day }
         } else {
@@ -154,6 +155,13 @@ struct CalendarView: View {
       }
     }
     .padding(.horizontal, TemioTheme.Spacing.tight)
+  }
+
+  /// 軽量な月相計算（rise/set を伴わない）でセル用の月相を得る。
+  private func moonPhase(for day: Date) -> MoonPhase? {
+    let dayStart = calendar.startOfDay(for: day)
+    let lunar = LunarCalculator(location: NaturalInfoModel.defaultLocation)
+    return lunar.phase(at: dayStart.timeIntervalSince1970)
   }
 
   private var gridColumns: [GridItem] {
@@ -214,7 +222,8 @@ struct CalendarView: View {
               day: day,
               isToday: calendar.isDateInToday(day),
               schedules: visibleSchedules(on: day),
-              visits: visibleVisits(on: day)
+              visits: visibleVisits(on: day),
+              moonPhase: moonPhase(for: day)
             )
             .onTapGesture { selectedDay = day }
           }
