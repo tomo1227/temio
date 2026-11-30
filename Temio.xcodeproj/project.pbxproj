@@ -14,11 +14,14 @@
 		1CAAFC945AC903597ED92A7B /* NaturalInfoSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2962CD02B6C75254559D1052 /* NaturalInfoSectionHeader.swift */; };
 		1DB8BA5F46C521FBD5F93548 /* InfoSourceBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD649CCEF1E72D941AC7D3B /* InfoSourceBadge.swift */; };
 		251DFC21D33082B65C8E9EB0 /* PhotoThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B5EFA8161CC0A62E2C8E141 /* PhotoThumbnailView.swift */; };
+		2D8486F3A2DAC0035E1E90FC /* SpotFilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359A23A7433D703330581DE5 /* SpotFilterSheet.swift */; };
 		308A81FA23972957C7CE4B4E /* LocationCategoryStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14E6D254E1EC669C4FC8CBE3 /* LocationCategoryStyle.swift */; };
 		37148301745741E5D5E81D21 /* TemioCore in Frameworks */ = {isa = PBXBuildFile; productRef = A7B9E62F296668FFE5670AA9 /* TemioCore */; };
 		379AD30E777EC91510FFFCF0 /* VisitRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D373358A44E0D635DE8FF3B /* VisitRow.swift */; };
 		3875D54D08E08312047A20A6 /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A728C19D2460ADB280FCF296 /* DiscoverView.swift */; };
 		39E2FF61B53ADFA458C1C77B /* LocationDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F8399FBC3C29A6AABFE7EA1 /* LocationDetailView.swift */; };
+		40F01FA35F8D301516C1317A /* TagChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CCFCF692F901A68482BABE /* TagChip.swift */; };
+		5146D672763ACA325CEB545F /* CalendarWeekView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A636B1851DC83C3CC0F8DFF /* CalendarWeekView.swift */; };
 		548EC0141D1B66E533343A41 /* PhotoGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7059DF15E09D5D618AC90BEB /* PhotoGalleryView.swift */; };
 		60310F9E2C5231D4FBC0D47D /* LocationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90768E6C8827EEB26F2767C8 /* LocationCard.swift */; };
 		61580C35D323A9F3A08C2886 /* SpotFilterConditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 678CD4CD359E82B4608A712F /* SpotFilterConditions.swift */; };
@@ -26,14 +29,15 @@
 		645EBAD229510826127D8AD1 /* NaturalInfoFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 136306C8DC660821F7167594 /* NaturalInfoFormatting.swift */; };
 		67FCEA3B2ED14BE3280006FB /* TemioTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F1334C893C2F66A3428736 /* TemioTypography.swift */; };
 		6CA12408FC717A3C938BA2D2 /* TemioShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 038093F91B1EB9C10DAC13BA /* TemioShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		7105E6D6E1CB19AFC357F4E1 /* CalendarFilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45298D75DD462445EE8E2C45 /* CalendarFilterSheet.swift */; };
 		7A5DA061CC6255E5BD4254E6 /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D7FA52559C75B0249CFB5A /* MapView.swift */; };
+		7AD382511BF6E686BE587FCA /* CalendarListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B953AE19453A2935FA10B603 /* CalendarListView.swift */; };
 		7AEAD4DD709051F93A57134A /* JournalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F1258899FF7A73E5A54C628 /* JournalView.swift */; };
 		7B3AAC22A03BE814FD98F4C2 /* VisitFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D3A59C9B3EDEBCD58BBEC79 /* VisitFormView.swift */; };
 		8091EC599CABF94BB7FA8DBD /* FlowChips.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1681E498E9F71C42FCC1697F /* FlowChips.swift */; };
 		80A1E6BDC71B6B7F14E2ABB6 /* TagPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD172F6BF23F35FC294E4E15 /* TagPickerView.swift */; };
-		8800E879C2593B063E8F652F /* MapFilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C685CFDBDEB807F02B0B99CC /* MapFilterSheet.swift */; };
+		8162206161F4838257C13524 /* CalendarYearView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB122AD92846BF61787BF77 /* CalendarYearView.swift */; };
 		8A2BFF38EF2E63BA0FC9EBE0 /* LocationFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 824F9250805A2CE7DDCD4565 /* LocationFormView.swift */; };
+		8E75221A821814FF92CFD539 /* CalendarMonthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6563E0E791E86BB3BB4A4FCA /* CalendarMonthView.swift */; };
 		8F42365C5D181C7EA65B5F0F /* MoonInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87DC3DC6C6C31E933A68D7F1 /* MoonInfoView.swift */; };
 		901A1097693EED0618ED28EC /* YearMonthCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AB9C53F6674CC15C255B4C5 /* YearMonthCard.swift */; };
 		A3A69445DFFD7A579BAD46CD /* TemioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FC401E69FA50F50E2C751B1 /* TemioApp.swift */; };
@@ -92,15 +96,18 @@
 		2962CD02B6C75254559D1052 /* NaturalInfoSectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaturalInfoSectionHeader.swift; sourceTree = "<group>"; };
 		2AA492C03B3CA153511F54BD /* Temio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Temio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D133776F7BB915D4043BA63 /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
+		359A23A7433D703330581DE5 /* SpotFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotFilterSheet.swift; sourceTree = "<group>"; };
+		3AB122AD92846BF61787BF77 /* CalendarYearView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarYearView.swift; sourceTree = "<group>"; };
 		3CBDA47A1E2819E48BE3537C /* ScheduleFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleFormView.swift; sourceTree = "<group>"; };
 		3F1258899FF7A73E5A54C628 /* JournalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalView.swift; sourceTree = "<group>"; };
 		3FC401E69FA50F50E2C751B1 /* TemioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioApp.swift; sourceTree = "<group>"; };
-		45298D75DD462445EE8E2C45 /* CalendarFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarFilterSheet.swift; sourceTree = "<group>"; };
 		48E8AA38661706B887006BA2 /* NaturalInfoSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaturalInfoSection.swift; sourceTree = "<group>"; };
 		493080B7F854813506A3B95F /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		4D91D43D3EA60182BD8E10B9 /* ScheduleRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleRow.swift; sourceTree = "<group>"; };
 		5F8399FBC3C29A6AABFE7EA1 /* LocationDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationDetailView.swift; sourceTree = "<group>"; };
+		6563E0E791E86BB3BB4A4FCA /* CalendarMonthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMonthView.swift; sourceTree = "<group>"; };
 		678CD4CD359E82B4608A712F /* SpotFilterConditions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotFilterConditions.swift; sourceTree = "<group>"; };
+		6A636B1851DC83C3CC0F8DFF /* CalendarWeekView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWeekView.swift; sourceTree = "<group>"; };
 		7059DF15E09D5D618AC90BEB /* PhotoGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoGalleryView.swift; sourceTree = "<group>"; };
 		7579036F78AEE8A614B774B2 /* TemioServiceEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioServiceEnvironment.swift; sourceTree = "<group>"; };
 		7CD649CCEF1E72D941AC7D3B /* InfoSourceBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoSourceBadge.swift; sourceTree = "<group>"; };
@@ -118,13 +125,14 @@
 		B3E7C45B51ED251E3F9FB3E4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		B5607342487FF8E21E4345B8 /* TemioTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioTheme.swift; sourceTree = "<group>"; };
 		B7F1334C893C2F66A3428736 /* TemioTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemioTypography.swift; sourceTree = "<group>"; };
+		B953AE19453A2935FA10B603 /* CalendarListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarListView.swift; sourceTree = "<group>"; };
 		BD0FB1E49E9A2AB8EB89E186 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C340E89E3A4A81B14DF4963D /* temio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = temio; path = .; sourceTree = SOURCE_ROOT; };
 		C494229067416082EB54B106 /* CategoryDisplayNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryDisplayNames.swift; sourceTree = "<group>"; };
-		C685CFDBDEB807F02B0B99CC /* MapFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapFilterSheet.swift; sourceTree = "<group>"; };
 		D1585028A88C89090F1C7F28 /* NaturalInfoRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaturalInfoRow.swift; sourceTree = "<group>"; };
 		E22B0E1D08926773F23AFA5B /* TemioShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TemioShareExtension.entitlements; sourceTree = "<group>"; };
 		E2E68E5E42C6CD3816975098 /* SourceRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceRow.swift; sourceTree = "<group>"; };
+		E5CCFCF692F901A68482BABE /* TagChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagChip.swift; sourceTree = "<group>"; };
 		E70D06FEC834DFF5089BDC09 /* TideInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideInfoView.swift; sourceTree = "<group>"; };
 		FD172F6BF23F35FC294E4E15 /* TagPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagPickerView.swift; sourceTree = "<group>"; };
 		FE63A8BC8ACDDE8CE297A05B /* DayDetailPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailPanel.swift; sourceTree = "<group>"; };
@@ -165,7 +173,6 @@
 		43C91CC48A7B19D5DF069C44 /* Map */ = {
 			isa = PBXGroup;
 			children = (
-				C685CFDBDEB807F02B0B99CC /* MapFilterSheet.swift */,
 				28D7FA52559C75B0249CFB5A /* MapView.swift */,
 			);
 			path = Map;
@@ -182,6 +189,7 @@
 				1FEB866EAEFC308B40CFDD71 /* Locations */,
 				43C91CC48A7B19D5DF069C44 /* Map */,
 				A6C079BC57BB78C1E3ADC72F /* Schedules */,
+				C4E4765ACD18BEDABD07C2FC /* Shared */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -208,8 +216,11 @@
 		8CDD14931CB7F4F68F325C80 /* Calendar */ = {
 			isa = PBXGroup;
 			children = (
-				45298D75DD462445EE8E2C45 /* CalendarFilterSheet.swift */,
+				B953AE19453A2935FA10B603 /* CalendarListView.swift */,
+				6563E0E791E86BB3BB4A4FCA /* CalendarMonthView.swift */,
 				2D133776F7BB915D4043BA63 /* CalendarView.swift */,
+				6A636B1851DC83C3CC0F8DFF /* CalendarWeekView.swift */,
+				3AB122AD92846BF61787BF77 /* CalendarYearView.swift */,
 				FE63A8BC8ACDDE8CE297A05B /* DayDetailPanel.swift */,
 				7CD649CCEF1E72D941AC7D3B /* InfoSourceBadge.swift */,
 				03257404A167682DC86E180A /* MonthDayCell.swift */,
@@ -236,6 +247,7 @@
 				1681E498E9F71C42FCC1697F /* FlowChips.swift */,
 				90768E6C8827EEB26F2767C8 /* LocationCard.swift */,
 				14E6D254E1EC669C4FC8CBE3 /* LocationCategoryStyle.swift */,
+				E5CCFCF692F901A68482BABE /* TagChip.swift */,
 				B5607342487FF8E21E4345B8 /* TemioTheme.swift */,
 				B7F1334C893C2F66A3428736 /* TemioTypography.swift */,
 			);
@@ -257,6 +269,14 @@
 				C340E89E3A4A81B14DF4963D /* temio */,
 			);
 			name = Packages;
+			sourceTree = "<group>";
+		};
+		C4E4765ACD18BEDABD07C2FC /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				359A23A7433D703330581DE5 /* SpotFilterSheet.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		C53040BACCD74831EE866037 = {
@@ -408,8 +428,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7105E6D6E1CB19AFC357F4E1 /* CalendarFilterSheet.swift in Sources */,
+				7AD382511BF6E686BE587FCA /* CalendarListView.swift in Sources */,
+				8E75221A821814FF92CFD539 /* CalendarMonthView.swift in Sources */,
 				04040C42119EFC5F5D91FD67 /* CalendarView.swift in Sources */,
+				5146D672763ACA325CEB545F /* CalendarWeekView.swift in Sources */,
+				8162206161F4838257C13524 /* CalendarYearView.swift in Sources */,
 				B120A5344496211B723D3599 /* CategoryDisplayNames.swift in Sources */,
 				160C94BC3CFCCC6EC87B48B0 /* DayDetailPanel.swift in Sources */,
 				3875D54D08E08312047A20A6 /* DiscoverView.swift in Sources */,
@@ -420,7 +443,6 @@
 				308A81FA23972957C7CE4B4E /* LocationCategoryStyle.swift in Sources */,
 				39E2FF61B53ADFA458C1C77B /* LocationDetailView.swift in Sources */,
 				8A2BFF38EF2E63BA0FC9EBE0 /* LocationFormView.swift in Sources */,
-				8800E879C2593B063E8F652F /* MapFilterSheet.swift in Sources */,
 				7A5DA061CC6255E5BD4254E6 /* MapView.swift in Sources */,
 				AAE4FCDBB59226EB83C227EF /* MonthDayCell.swift in Sources */,
 				8F42365C5D181C7EA65B5F0F /* MoonInfoView.swift in Sources */,
@@ -437,7 +459,9 @@
 				CC0EC548C91E2C5AA6863E14 /* ScheduleRow.swift in Sources */,
 				080AF2E7EF4C24A5CA7E10EA /* SourceRow.swift in Sources */,
 				61580C35D323A9F3A08C2886 /* SpotFilterConditions.swift in Sources */,
+				2D8486F3A2DAC0035E1E90FC /* SpotFilterSheet.swift in Sources */,
 				B7F3CA0F2AA300C49840C74A /* SunInfoView.swift in Sources */,
+				40F01FA35F8D301516C1317A /* TagChip.swift in Sources */,
 				80A1E6BDC71B6B7F14E2ABB6 /* TagPickerView.swift in Sources */,
 				A3A69445DFFD7A579BAD46CD /* TemioApp.swift in Sources */,
 				C3DA71E5EEABE97908888C25 /* TemioServiceEnvironment.swift in Sources */,
