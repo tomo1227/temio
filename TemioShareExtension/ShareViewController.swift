@@ -22,18 +22,16 @@ final class ShareViewController: UIViewController {
     var texts: [String] = []
 
     for attachment in attachments {
-      if attachment.hasItemConformingToTypeIdentifier(UTType.url.identifier),
-        let url = try? await attachment.loadItem(forTypeIdentifier: UTType.url.identifier)
-      {
-        if let url = url as? URL {
+      if attachment.hasItemConformingToTypeIdentifier(UTType.url.identifier) {
+        if let url = await loadURL(from: attachment) {
           texts.append(url.absoluteString)
-        } else if let string = url as? String {
-          texts.append(string)
+        } else if let text = await loadText(from: attachment) {
+          // URL と宣言されていても文字列で渡してくるアプリがあるためフォールバックする。
+          texts.append(text)
         }
       } else if attachment.hasItemConformingToTypeIdentifier(
         UTType.plainText.identifier),
-        let text = try? await attachment.loadItem(
-          forTypeIdentifier: UTType.plainText.identifier) as? String
+        let text = await loadText(from: attachment)
       {
         texts.append(text)
       }
@@ -49,5 +47,27 @@ final class ShareViewController: UIViewController {
     }
 
     SharedIngestStore.append(entries: texts.map { SharedIngestEntry(rawText: $0) })
+  }
+
+  /// 非推奨の loadItem の代わりに loadObject(ofClass:) で URL を読み込む。
+  private func loadURL(from provider: NSItemProvider) async -> URL? {
+    guard provider.hasItemConformingToTypeIdentifier(UTType.url.identifier) else { return nil }
+    return await withCheckedContinuation { continuation in
+      _ = provider.loadObject(ofClass: URL.self) { (object: URL?, _: (any Error)?) in
+        continuation.resume(returning: object)
+      }
+    }
+  }
+
+  /// 非推奨の loadItem の代わりに loadObject(ofClass:) でテキストを読み込む。
+  private func loadText(from provider: NSItemProvider) async -> String? {
+    guard provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) else {
+      return nil
+    }
+    return await withCheckedContinuation { continuation in
+      _ = provider.loadObject(ofClass: String.self) { (object: String?, _: (any Error)?) in
+        continuation.resume(returning: object)
+      }
+    }
   }
 }
