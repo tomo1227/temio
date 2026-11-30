@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		04040C42119EFC5F5D91FD67 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D133776F7BB915D4043BA63 /* CalendarView.swift */; };
+		080AF2E7EF4C24A5CA7E10EA /* SourceRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E68E5E42C6CD3816975098 /* SourceRow.swift */; };
 		134AEF8CD2231F9BF845B8EB /* WeatherForecastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E4069806F8F6523A12E300D /* WeatherForecastView.swift */; };
 		160C94BC3CFCCC6EC87B48B0 /* DayDetailPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE63A8BC8ACDDE8CE297A05B /* DayDetailPanel.swift */; };
 		1CAAFC945AC903597ED92A7B /* NaturalInfoSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2962CD02B6C75254559D1052 /* NaturalInfoSectionHeader.swift */; };
@@ -88,6 +89,7 @@
 		C494229067416082EB54B106 /* CategoryDisplayNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryDisplayNames.swift; sourceTree = "<group>"; };
 		C685CFDBDEB807F02B0B99CC /* MapFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapFilterSheet.swift; sourceTree = "<group>"; };
 		D1585028A88C89090F1C7F28 /* NaturalInfoRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaturalInfoRow.swift; sourceTree = "<group>"; };
+		E2E68E5E42C6CD3816975098 /* SourceRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceRow.swift; sourceTree = "<group>"; };
 		E70D06FEC834DFF5089BDC09 /* TideInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideInfoView.swift; sourceTree = "<group>"; };
 		FD172F6BF23F35FC294E4E15 /* TagPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagPickerView.swift; sourceTree = "<group>"; };
 		FE63A8BC8ACDDE8CE297A05B /* DayDetailPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailPanel.swift; sourceTree = "<group>"; };
@@ -143,6 +145,7 @@
 			isa = PBXGroup;
 			children = (
 				A728C19D2460ADB280FCF296 /* DiscoverView.swift */,
+				E2E68E5E42C6CD3816975098 /* SourceRow.swift */,
 			);
 			path = Discover;
 			sourceTree = "<group>";
@@ -340,6 +343,7 @@
 				AB1F07B432C1190D7A152416 /* RootTabView.swift in Sources */,
 				B2F30ED1683167881CBBC327 /* ScheduleFormView.swift in Sources */,
 				CC0EC548C91E2C5AA6863E14 /* ScheduleRow.swift in Sources */,
+				080AF2E7EF4C24A5CA7E10EA /* SourceRow.swift in Sources */,
 				61580C35D323A9F3A08C2886 /* SpotFilterConditions.swift in Sources */,
 				B7F3CA0F2AA300C49840C74A /* SunInfoView.swift in Sources */,
 				80A1E6BDC71B6B7F14E2ABB6 /* TagPickerView.swift in Sources */,

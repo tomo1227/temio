@@ -14,6 +14,9 @@ struct LocationFormView: View {
   /// 新規作成時に座標欄へ事前入力する値。地図画面から呼ぶ場合に利用する。
   let initialCoordinate: CLLocationCoordinate2D?
 
+  /// 新規作成時に紐付ける Inbox の共有元。Inbox 昇格時に利用する。
+  let initialSource: Source?
+
   @State private var name = ""
   @State private var latitudeText = ""
   @State private var longitudeText = ""
@@ -26,10 +29,12 @@ struct LocationFormView: View {
   @State private var bestSeasonEnd: Date
   init(
     location: Location?,
-    initialCoordinate: CLLocationCoordinate2D? = nil
+    initialCoordinate: CLLocationCoordinate2D? = nil,
+    initialSource: Source? = nil
   ) {
     self.location = location
     self.initialCoordinate = initialCoordinate
+    self.initialSource = initialSource
     _bestSeasonStart = State(
       initialValue: location?.bestSeasonStart
         ?? Calendar.current.date(from: DateComponents(month: 4, day: 1)) ?? .now)
@@ -108,6 +113,16 @@ struct LocationFormView: View {
       longitudeText = String(initialCoordinate.longitude)
       return
     }
+    if location == nil, let initialSource {
+      // Inbox 昇格: タイトルとメモを事前入力し、座標はユーザーが補完する。
+      if let title = initialSource.title, !title.isEmpty {
+        name = title
+      }
+      if let excerpt = initialSource.excerpt, !excerpt.isEmpty {
+        memo = excerpt
+      }
+      return
+    }
     guard let location else { return }
     name = location.name
     latitudeText = String(location.latitude)
@@ -151,6 +166,10 @@ struct LocationFormView: View {
       newLocation.tags = Array(selectedTags)
       newLocation.bestSeasonStart = hasBestSeason ? bestSeasonStart : nil
       newLocation.bestSeasonEnd = hasBestSeason ? bestSeasonEnd : nil
+      if let initialSource {
+        newLocation.source = initialSource
+        initialSource.location = newLocation
+      }
       modelContext.insert(newLocation)
     }
     dismiss()
