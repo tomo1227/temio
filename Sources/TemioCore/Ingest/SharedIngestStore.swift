@@ -38,8 +38,12 @@ public enum SharedIngestStore {
   public static func append(
     entries: [SharedIngestEntry], groupID: String = "group.com.tomo1227.Temio.shared"
   ) {
+    append(entries: entries, to: storeURL(groupID: groupID))
+  }
+
+  /// 指定 URL へエントリを追記する。entitlement なしで App Group を使えないテスト環境向け。
+  static func append(entries: [SharedIngestEntry], to url: URL) {
     guard !entries.isEmpty else { return }
-    let url = storeURL(groupID: groupID)
     var existing = load(url: url)
     existing.append(contentsOf: entries)
     save(existing, url: url)
@@ -49,7 +53,11 @@ public enum SharedIngestStore {
   public static func drain(groupID: String = "group.com.tomo1227.Temio.shared")
     -> [SharedIngestEntry]
   {
-    let url = storeURL(groupID: groupID)
+    drain(url: storeURL(groupID: groupID))
+  }
+
+  /// 指定 URL のエントリを読み取り、ファイルを削除する。entitlement なしのテスト環境向け。
+  static func drain(url: URL) -> [SharedIngestEntry] {
     let entries = load(url: url)
     guard !entries.isEmpty else { return [] }
     try? FileManager.default.removeItem(at: url)
