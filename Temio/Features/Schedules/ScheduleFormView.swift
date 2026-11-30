@@ -47,8 +47,9 @@ struct ScheduleFormView: View {
     _reminderDate = State(initialValue: schedule?.reminderDate ?? initialDate)
   }
 
+  /// フォームの有効性。スポット未選択・日時逆転を弾く。
   private var isValid: Bool {
-    guard let selectedLocation else { return false }
+    guard selectedLocation != nil else { return false }
     return endsAt > startsAt
   }
 

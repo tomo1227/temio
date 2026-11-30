@@ -41,6 +41,7 @@ struct CalendarView: View {
         }
       }
       .navigationTitle("カレンダー")
+      .toolbarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .primaryAction) {
           Button {
@@ -62,15 +63,16 @@ struct CalendarView: View {
 
   private var monthGrid: some View {
     ScrollView {
-      LazyVStack(spacing: 0, pinnedViews: .sectionHeaders) {
-        Section {
-          monthDays
-        } header: {
-          weekdayHeader
-        }
+      monthDays
+    }
+    // 曜日ヘッダーはピン留めせずナビゲーションと一緒に上部に固定する。
+    // Section header のピン留めだと初期スクロール位置でヘッダーがセルに重なる。
+    .safeAreaInset(edge: .top) {
+      VStack(spacing: 0) {
+        monthNavigation
+        weekdayHeader
       }
     }
-    .safeAreaInset(edge: .top) { monthNavigation }
     .safeAreaInset(edge: .bottom) { selectedDayPanel }
     .animation(.default, value: selectedDay)
   }
@@ -117,6 +119,7 @@ struct CalendarView: View {
     .background(.bar)
   }
 
+  /// 曜日ヘッダー。スクロールに追従せず常時表示する。
   private var weekdayHeader: some View {
     let symbols = calendar.shortWeekdaySymbols
     return HStack(spacing: 0) {
