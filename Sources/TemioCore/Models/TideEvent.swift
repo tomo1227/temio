@@ -29,7 +29,7 @@ public final class TideEvent {
 }
 
 /// 潮汐イベントの種別。
-public enum TideEventKind: String, Codable, CaseIterable, Identifiable {
+public enum TideEventKind: String, Codable, CaseIterable, Identifiable, Sendable {
   case high
   case low
 
