@@ -288,6 +288,138 @@ import Testing
     let offset = Int(events.sunrise!.timeIntervalSince(start))
     #expect(abs(offset - expectedSunrise) <= 120)
   }
+
+  // MARK: - ゴールデンアワー・ブルーアワー
+
+  /// Skyfield（DE421）で検証済みのゴールデンアワー・ブルーアワー pinned 値（Tokyo）。
+  private static let pinnedLightWindows: [PinnedLightWindows] = [
+    PinnedLightWindows(
+      date: (2026, 1, 1),
+      morningGoldenStart: "06:33:36", morningGoldenEnd: "07:30:22",
+      eveningGoldenStart: "15:59:18", eveningGoldenEnd: "16:56:04",
+      morningBlueStart: "06:22:45", morningBlueEnd: "06:33:36",
+      eveningBlueStart: "16:56:04", eveningBlueEnd: "17:06:55"),
+    PinnedLightWindows(
+      date: (2026, 4, 5),
+      morningGoldenStart: "05:07:13", morningGoldenEnd: "05:56:46",
+      eveningGoldenStart: "17:32:05", eveningGoldenEnd: "18:21:44",
+      morningBlueStart: "04:57:11", morningBlueEnd: "05:07:13",
+      eveningBlueStart: "18:21:44", eveningBlueEnd: "18:31:47"),
+    PinnedLightWindows(
+      date: (2026, 7, 20),
+      morningGoldenStart: "04:22:30", morningGoldenEnd: "05:16:58",
+      eveningGoldenStart: "18:18:16", eveningGoldenEnd: "19:12:37",
+      morningBlueStart: "04:11:07", morningBlueEnd: "04:22:30",
+      eveningBlueStart: "19:12:37", eveningBlueEnd: "19:23:59"),
+    PinnedLightWindows(
+      date: (2026, 9, 12),
+      morningGoldenStart: "05:05:40", morningGoldenEnd: "05:55:08",
+      eveningGoldenStart: "17:19:58", eveningGoldenEnd: "18:09:20",
+      morningBlueStart: "04:55:42", morningBlueEnd: "05:05:40",
+      eveningBlueStart: "18:09:20", eveningBlueEnd: "18:19:17"),
+    PinnedLightWindows(
+      date: (2026, 12, 6),
+      morningGoldenStart: "06:19:10", morningGoldenEnd: "07:15:33",
+      eveningGoldenStart: "15:48:44", eveningGoldenEnd: "16:45:07",
+      morningBlueStart: "06:08:22", morningBlueEnd: "06:19:10",
+      eveningBlueStart: "16:45:07", eveningBlueEnd: "16:55:55"),
+  ]
+
+  private let lightWindows = LightWindows(location: tokyo)
+
+  private func offset(_ date: Date, from start: Date) -> Int {
+    Int(date.timeIntervalSince(start))
+  }
+
+  @Test(arguments: Self.pinnedLightWindows)
+  func morningGoldenHourMatchesPinnedTable(_ day: PinnedLightWindows) {
+    let start = Self.dayStart(day.date.0, day.date.1, day.date.2)
+    let computed = lightWindows.morningGoldenHour(from: start, calendar: Self.calendar)
+    guard let computed else {
+      #expect(Bool(false), "morning golden hour missing for \(day.date)")
+      return
+    }
+    #expect(abs(offset(computed.start, from: start) - Self.seconds(day.morningGoldenStart)) <= 120)
+    #expect(abs(offset(computed.end, from: start) - Self.seconds(day.morningGoldenEnd)) <= 120)
+  }
+
+  @Test(arguments: Self.pinnedLightWindows)
+  func eveningGoldenHourMatchesPinnedTable(_ day: PinnedLightWindows) {
+    let start = Self.dayStart(day.date.0, day.date.1, day.date.2)
+    let computed = lightWindows.eveningGoldenHour(from: start, calendar: Self.calendar)
+    guard let computed else {
+      #expect(Bool(false), "evening golden hour missing for \(day.date)")
+      return
+    }
+    #expect(abs(offset(computed.start, from: start) - Self.seconds(day.eveningGoldenStart)) <= 120)
+    #expect(abs(offset(computed.end, from: start) - Self.seconds(day.eveningGoldenEnd)) <= 120)
+  }
+
+  @Test(arguments: Self.pinnedLightWindows)
+  func morningBlueHourMatchesPinnedTable(_ day: PinnedLightWindows) {
+    let start = Self.dayStart(day.date.0, day.date.1, day.date.2)
+    let computed = lightWindows.morningBlueHour(from: start, calendar: Self.calendar)
+    guard let computed else {
+      #expect(Bool(false), "morning blue hour missing for \(day.date)")
+      return
+    }
+    #expect(abs(offset(computed.start, from: start) - Self.seconds(day.morningBlueStart)) <= 120)
+    #expect(abs(offset(computed.end, from: start) - Self.seconds(day.morningBlueEnd)) <= 120)
+  }
+
+  @Test(arguments: Self.pinnedLightWindows)
+  func eveningBlueHourMatchesPinnedTable(_ day: PinnedLightWindows) {
+    let start = Self.dayStart(day.date.0, day.date.1, day.date.2)
+    let computed = lightWindows.eveningBlueHour(from: start, calendar: Self.calendar)
+    guard let computed else {
+      #expect(Bool(false), "evening blue hour missing for \(day.date)")
+      return
+    }
+    #expect(abs(offset(computed.start, from: start) - Self.seconds(day.eveningBlueStart)) <= 120)
+    #expect(abs(offset(computed.end, from: start) - Self.seconds(day.eveningBlueEnd)) <= 120)
+  }
+
+  /// 光の窓は civil 薄明（−6°）と日中の間に収まるという順序不変条件。
+  @Test(arguments: Self.pinnedLightWindows)
+  func lightWindowsAreOrderedAgainstTwilight(_ day: PinnedLightWindows) {
+    let start = Self.dayStart(day.date.0, day.date.1, day.date.2)
+    let civilDawn = solarCalculator.dawn(of: .civil, from: start, calendar: Self.calendar)!
+    let civilDusk = solarCalculator.dusk(of: .civil, from: start, calendar: Self.calendar)!
+    let morningBlue = lightWindows.morningBlueHour(from: start, calendar: Self.calendar)!
+    let morningGolden = lightWindows.morningGoldenHour(from: start, calendar: Self.calendar)!
+    let eveningGolden = lightWindows.eveningGoldenHour(from: start, calendar: Self.calendar)!
+    let eveningBlue = lightWindows.eveningBlueHour(from: start, calendar: Self.calendar)!
+    #expect(morningBlue.start == civilDawn)
+    #expect(morningBlue.end == morningGolden.start)
+    #expect(morningGolden.end < civilDusk)
+    #expect(civilDawn < eveningGolden.start)
+    #expect(eveningGolden.end == eveningBlue.start)
+    #expect(eveningBlue.end == civilDusk)
+  }
+
+  /// 白夜（Tromsø, 夏至）では太陽が沈まないため光の窓は nil になる。
+  @Test func lightWindowsAreNilDuringMidnightSun() {
+    let tromso = GeoPoint(latitude: 69.6492, longitude: 18.9553)
+    let windows = LightWindows(location: tromso)
+    let start = Self.dayStart(2026, 6, 21)
+    #expect(windows.morningGoldenHour(from: start, calendar: Self.calendar) == nil)
+    #expect(windows.eveningGoldenHour(from: start, calendar: Self.calendar) == nil)
+    #expect(windows.morningBlueHour(from: start, calendar: Self.calendar) == nil)
+    #expect(windows.eveningBlueHour(from: start, calendar: Self.calendar) == nil)
+  }
+}
+
+/// ゴールデンアワー・ブルーアワー pinned テーブルの 1 日分。
+struct PinnedLightWindows {
+  let date: (Int, Int, Int)
+  let morningGoldenStart: String
+  let morningGoldenEnd: String
+  let eveningGoldenStart: String
+  let eveningGoldenEnd: String
+  let morningBlueStart: String
+  let morningBlueEnd: String
+  let eveningBlueStart: String
+  let eveningBlueEnd: String
 }
 
 /// pinned テーブルの 1 日分。
