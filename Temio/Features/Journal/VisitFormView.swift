@@ -111,30 +111,25 @@ struct VisitFormView: View {
     let trimmedBlooming = bloomingStatus.trimmingCharacters(in: .whitespaces)
     let trimmedFoliage = foliageStatus.trimmingCharacters(in: .whitespaces)
 
-    if let visit {
-      visit.location = selectedLocation
-      visit.visitedAt = visitedAt
-      visit.rating = rating > 0 ? rating : nil
-      visit.shootingTime = trimmedShootingTime.isEmpty ? nil : trimmedShootingTime
-      visit.memo = trimmedMemo.isEmpty ? nil : trimmedMemo
-      syncEnvironment(
-        for: visit, weather: trimmedWeather, blooming: trimmedBlooming,
-        foliage: trimmedFoliage)
-      attachWorks(to: visit)
-    } else {
-      let newVisit = Visit(
-        location: selectedLocation,
-        visitedAt: visitedAt,
-        memo: trimmedMemo.isEmpty ? nil : trimmedMemo,
-        rating: rating > 0 ? rating : nil,
-        shootingTime: trimmedShootingTime.isEmpty ? nil : trimmedShootingTime
-      )
-      modelContext.insert(newVisit)
-      syncEnvironment(
-        for: newVisit, weather: trimmedWeather, blooming: trimmedBlooming,
-        foliage: trimmedFoliage)
-      attachWorks(to: newVisit)
+    let visit = visit ?? Visit(
+      location: selectedLocation,
+      visitedAt: visitedAt,
+      memo: trimmedMemo.isEmpty ? nil : trimmedMemo,
+      rating: rating > 0 ? rating : nil,
+      shootingTime: trimmedShootingTime.isEmpty ? nil : trimmedShootingTime
+    )
+    if visit.modelContext == nil {
+      modelContext.insert(visit)
     }
+    visit.location = selectedLocation
+    visit.visitedAt = visitedAt
+    visit.rating = rating > 0 ? rating : nil
+    visit.shootingTime = trimmedShootingTime.isEmpty ? nil : trimmedShootingTime
+    visit.memo = trimmedMemo.isEmpty ? nil : trimmedMemo
+    syncEnvironment(
+      for: visit, weather: trimmedWeather, blooming: trimmedBlooming,
+      foliage: trimmedFoliage)
+    attachWorks(to: visit)
     dismiss()
   }
 

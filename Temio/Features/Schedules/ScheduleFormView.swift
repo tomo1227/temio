@@ -27,6 +27,12 @@ struct ScheduleFormView: View {
   @State private var hasReminder = false
   @State private var reminderDate: Date
 
+  /// フォームの有効性。スポット未選択・日時逆転を弾く。
+  private var isValid: Bool {
+    guard selectedLocation != nil else { return false }
+    return endsAt > startsAt
+  }
+
   init(
     schedule: Schedule?,
     initialLocation: Location? = nil,
@@ -35,6 +41,7 @@ struct ScheduleFormView: View {
     self.schedule = schedule
     self.initialLocation = initialLocation
     self.initialDate = initialDate
+    _selectedLocation = State(initialValue: schedule?.location ?? initialLocation)
     _startsAt = State(initialValue: schedule?.startsAt ?? initialDate)
     let initialEnd =
       schedule?.endsAt ?? initialDate.addingTimeInterval(60 * 60)
@@ -45,12 +52,6 @@ struct ScheduleFormView: View {
     _memo = State(initialValue: schedule?.memo ?? "")
     _hasReminder = State(initialValue: schedule?.reminderDate != nil)
     _reminderDate = State(initialValue: schedule?.reminderDate ?? initialDate)
-  }
-
-  /// フォームの有効性。スポット未選択・日時逆転を弾く。
-  private var isValid: Bool {
-    guard selectedLocation != nil else { return false }
-    return endsAt > startsAt
   }
 
   var body: some View {
@@ -114,25 +115,37 @@ struct ScheduleFormView: View {
     }
     .onAppear(perform: populate)
     .onChange(of: hasReminder) {
-      if hasReminder && reminderDate < .now {
-        reminderDate = startsAt.addingTimeInterval(-60 * 60)
-      }
+      syncReminderDefault()
     }
     .onChange(of: startsAt) { _, newStart in
-      if endsAt <= newStart {
-        endsAt = newStart.addingTimeInterval(60 * 60)
-      }
+      keepEndAfterStart(newStart)
     }
   }
 
+  /// 新規作成時のみ、地図やカレンダーから渡された初期スポットを反映する。
   private func populate() {
     guard schedule == nil, selectedLocation == nil else { return }
     selectedLocation = initialLocation
   }
 
+  /// リマインダーを有効化した直後、過去時刻になっていれば撮影1時間前に設定し直す。
+  private func syncReminderDefault() {
+    guard hasReminder, reminderDate < .now else { return }
+    reminderDate = startsAt.addingTimeInterval(-60 * 60)
+  }
+
+  /// 開始日時が終了日時を追い越したら、終了を開始の1時間後に合わせる。
+  private func keepEndAfterStart(_ newStart: Date) {
+    guard endsAt <= newStart else { return }
+    endsAt = newStart.addingTimeInterval(60 * 60)
+  }
+
   private func save() {
     guard let selectedLocation else { return }
     let trimmedMemo = memo.trimmingCharacters(in: .whitespaces)
+    let newMemo = trimmedMemo.isEmpty ? nil : trimmedMemo
+    let newTags = Array(selectedTags)
+    let newReminderDate = hasReminder ? reminderDate : nil
 
     if let schedule {
       schedule.location = selectedLocation
@@ -140,9 +153,9 @@ struct ScheduleFormView: View {
       schedule.endsAt = endsAt
       schedule.status = status
       schedule.category = category
-      schedule.tags = Array(selectedTags)
-      schedule.memo = trimmedMemo.isEmpty ? nil : trimmedMemo
-      schedule.reminderDate = hasReminder ? reminderDate : nil
+      schedule.tags = newTags
+      schedule.memo = newMemo
+      schedule.reminderDate = newReminderDate
     } else {
       let newSchedule = Schedule(
         location: selectedLocation,
@@ -150,9 +163,9 @@ struct ScheduleFormView: View {
         endsAt: endsAt,
         status: status,
         category: category,
-        tags: Array(selectedTags),
-        memo: trimmedMemo.isEmpty ? nil : trimmedMemo,
-        reminderDate: hasReminder ? reminderDate : nil
+        tags: newTags,
+        memo: newMemo,
+        reminderDate: newReminderDate
       )
       modelContext.insert(newSchedule)
     }
