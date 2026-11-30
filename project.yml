@@ -17,6 +17,7 @@ targets:
       - package: Temio
         products:
           - TemioCore
+      - target: TemioShareExtension
     settings:
       base:
         DEVELOPMENT_TEAM: LLMM2L4997
@@ -26,6 +27,26 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         SWIFT_VERSION: "6.0"
         TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: Temio.entitlements
+  TemioShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: TemioShareExtension
+    dependencies:
+      - package: Temio
+        products:
+          - TemioCore
+    settings:
+      base:
+        DEVELOPMENT_TEAM: LLMM2L4997
+        PRODUCT_BUNDLE_IDENTIFIER: com.tomo1227.Temio.ShareExtension
+        PRODUCT_NAME: TemioShareExtension
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: TemioShareExtension/Info.plist
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: TemioShareExtension/TemioShareExtension.entitlements
 schemes:
   Temio:
     build:
