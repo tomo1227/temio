@@ -34,9 +34,31 @@ struct VisitRow: View {
       }
 
       if !visit.works.isEmpty {
-        Label("\(visit.works.count)枚の作例", systemImage: "photo.on.rectangle")
-          .font(TemioTypography.caption)
-          .foregroundStyle(.secondary)
+        HStack(spacing: TemioTheme.Spacing.tight / 2) {
+          ForEach(visit.works.prefix(3)) { photo in
+            Group {
+              if let assetIdentifier = photo.assetIdentifier {
+                PhotoThumbnailView(assetIdentifier: assetIdentifier)
+              } else if let url = photo.url {
+                AsyncImage(url: url) { image in
+                  image.resizable().scaledToFill()
+                } placeholder: {
+                  Rectangle().fill(.quaternary)
+                }
+              } else {
+                Rectangle().fill(.quaternary)
+              }
+            }
+            .frame(width: 44, height: 44)
+            .clipShape(RoundedRectangle(cornerRadius: TemioTheme.CornerRadius.chip / 2))
+            .accessibilityLabel(photo.caption ?? "作例")
+          }
+          if visit.works.count > 3 {
+            Text("+\(visit.works.count - 3)")
+              .font(TemioTypography.caption)
+              .foregroundStyle(.secondary)
+          }
+        }
       }
     }
     .contentShape(Rectangle())

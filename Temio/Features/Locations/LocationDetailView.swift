@@ -62,6 +62,50 @@ struct LocationDetailView: View {
             .font(TemioTypography.body)
         }
       }
+      if !location.photos.isEmpty {
+        Section("写真") {
+          PhotoGalleryView(photos: location.photos)
+        }
+      }
+      if let source = location.source {
+        Section("共有元・参考画像") {
+          if let previewURL = source.previewImageURL, let caption = source.title {
+            VStack(alignment: .leading, spacing: TemioTheme.Spacing.tight / 2) {
+              Text(caption)
+                .font(TemioTypography.body)
+              AsyncImage(url: previewURL) { phase in
+                switch phase {
+                case .success(let image):
+                  image
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 180)
+                    .clipShape(RoundedRectangle(cornerRadius: TemioTheme.CornerRadius.chip))
+                case .empty:
+                  ZStack {
+                    Rectangle().fill(.quaternary)
+                    ProgressView()
+                  }
+                  .frame(height: 180)
+                  .clipShape(RoundedRectangle(cornerRadius: TemioTheme.CornerRadius.chip))
+                case .failure:
+                  Label("読み込めません", systemImage: "wifi.exclamationmark")
+                    .font(TemioTypography.caption)
+                    .foregroundStyle(.secondary)
+                @unknown default:
+                  EmptyView()
+                }
+              }
+            }
+          }
+          Link(destination: source.url) {
+            Label(source.title ?? source.url.absoluteString, systemImage: "link")
+              .font(TemioTypography.caption)
+              .lineLimit(1)
+          }
+        }
+      }
       Section {
         if location.visits.isEmpty {
           Text("まだ訪問記録がありません")

@@ -1,4 +1,5 @@
 import MapKit
+import PhotosUI
 import SwiftData
 import SwiftUI
 import TemioCore
@@ -27,6 +28,9 @@ struct LocationFormView: View {
   @State private var hasBestSeason = false
   @State private var bestSeasonStart: Date
   @State private var bestSeasonEnd: Date
+  @State private var pickedItems: [PhotosPickerItem] = []
+  @State private var referenceURLText = ""
+  @State private var referenceCaption = ""
   init(
     location: Location?,
     initialCoordinate: CLLocationCoordinate2D? = nil,
@@ -90,6 +94,7 @@ struct LocationFormView: View {
         TextField("メモ", text: $memo, axis: .vertical)
           .lineLimit(3...6)
       }
+      photoSection
     }
     .navigationTitle(location == nil ? "スポットを追加" : "スポットを編集")
     #if os(iOS)
@@ -105,6 +110,42 @@ struct LocationFormView: View {
       }
     }
     .onAppear(perform: populate)
+  }
+
+  /// 撮影した写真の添付と参考画像 URL の登録（要件 §3.5 / Phase 5）。
+  @ViewBuilder
+  private var photoSection: some View {
+    Section {
+      PhotosPicker(
+        selection: $pickedItems,
+        maxSelectionCount: 10,
+        matching: .images
+      ) {
+        Label("自分の写真を追加", systemImage: "photo.badge.plus")
+      }
+      if !pickedItems.isEmpty {
+        Text("\(pickedItems.count)枚を選択中")
+          .font(TemioTypography.caption)
+          .foregroundStyle(.secondary)
+      }
+    } header: {
+      Text("自分の写真")
+    } footer: {
+      Text("撮影済みの写真をスポットに紐付けます。")
+    }
+    Section {
+      TextField("参考画像のURL", text: $referenceURLText)
+        #if os(iOS)
+          .keyboardType(.URL)
+          .textInputAutocapitalization(.never)
+        #endif
+        .autocorrectionDisabled()
+      TextField("キャプション（任意）", text: $referenceCaption)
+    } header: {
+      Text("参考画像")
+    } footer: {
+      Text("Web で見つけた参考画像の URL を登録できます。")
+    }
   }
 
   private func populate() {
@@ -138,6 +179,10 @@ struct LocationFormView: View {
     if let bestSeasonEnd = location.bestSeasonEnd {
       self.bestSeasonEnd = bestSeasonEnd
     }
+    if let source = location.source, let url = source.previewImageURL {
+      referenceURLText = url.absoluteString
+      referenceCaption = source.title ?? ""
+    }
   }
 
   private func save() {
@@ -158,6 +203,8 @@ struct LocationFormView: View {
       location.tags = Array(selectedTags)
       location.bestSeasonStart = hasBestSeason ? bestSeasonStart : nil
       location.bestSeasonEnd = hasBestSeason ? bestSeasonEnd : nil
+      attachPhotos(to: location)
+      attachReferenceImage(to: location)
     } else {
       let newLocation = Location(
         name: trimmedName, latitude: latitude, longitude: longitude, category: category)
@@ -171,7 +218,43 @@ struct LocationFormView: View {
         initialSource.location = newLocation
       }
       modelContext.insert(newLocation)
+      attachPhotos(to: newLocation)
+      attachReferenceImage(to: newLocation)
     }
+
+    try? modelContext.save()
     dismiss()
+  }
+
+  /// 選択された写真を Photo(kind: .own) としてスポットに紐付ける。
+  private func attachPhotos(to location: Location) {
+    for item in pickedItems {
+      guard let assetIdentifier = item.itemIdentifier else { continue }
+      let photo = Photo(kind: .own, assetIdentifier: assetIdentifier)
+      photo.location = location
+      location.photos.append(photo)
+    }
+    pickedItems = []
+  }
+
+  /// 参考画像 URL を Source (previewImageURL) として紐付ける（要件 §3.1「参考URL」「参考画像」）。
+  private func attachReferenceImage(to location: Location) {
+    let trimmedURL = referenceURLText.trimmingCharacters(in: .whitespaces)
+    guard let url = URL(string: trimmedURL), url.host != nil || url.isFileURL else { return }
+    let trimmedCaption = referenceCaption.trimmingCharacters(in: .whitespaces)
+    if let source = location.source {
+      source.previewImageURL = url
+      if !trimmedCaption.isEmpty {
+        source.title = trimmedCaption
+      }
+    } else {
+      let source = Source(
+        url: url, title: trimmedCaption.isEmpty ? nil : trimmedCaption, previewImageURL: url)
+      source.location = location
+      location.source = source
+      modelContext.insert(source)
+    }
+    referenceURLText = ""
+    referenceCaption = ""
   }
 }
