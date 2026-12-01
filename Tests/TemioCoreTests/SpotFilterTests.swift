@@ -53,6 +53,35 @@ struct SpotFilterTests {
   }
 
   @Test
+  func timeOfDayFilterMatchesAnySelectedPeriodAndExcludesUnsetSpots() {
+    let coast = Location(name: "城ヶ島", latitude: 35.27, longitude: 139.63, timeOfDay: .evening)
+    let city = Location(name: "横浜", latitude: 35.45, longitude: 139.63, timeOfDay: .night)
+    let lake = Location(name: "河口湖", latitude: 35.51, longitude: 138.78, timeOfDay: .morning)
+    let park = Location(name: "弘前公園", latitude: 40.61, longitude: 140.47)
+    let locations = [coast, city, lake, park]
+    let filter = SpotFilter(timesOfDay: [.evening, .night])
+
+    #expect(!filter.isEmpty)
+    #expect(filter.apply(to: locations).map(\.name) == [coast.name, city.name])
+    #expect(SpotFilter().apply(to: locations).count == 4)
+  }
+
+  @Test
+  func timeOfDayFilterUsesSpotTimeRatherThanScheduleStart() throws {
+    let context = makeContext(try makeContainer())
+    let location = Location(
+      name: "千畳敷", latitude: 33.96, longitude: 135.18, timeOfDay: .evening)
+    let schedule = Schedule(
+      location: location, startsAt: date(2026, 1, 1), endsAt: date(2026, 1, 2))
+    context.insert(location)
+    context.insert(schedule)
+    try context.save()
+
+    #expect(SpotFilter(timesOfDay: [.evening]).visibleSchedules(of: location) == [schedule])
+    #expect(SpotFilter(timesOfDay: [.morning]).visibleSchedules(of: location).isEmpty)
+  }
+
+  @Test
   func anyTagMatchAcceptsPartialSelection() throws {
     let context = makeContext(try makeContainer())
     let sakura = Tag(name: "桜")

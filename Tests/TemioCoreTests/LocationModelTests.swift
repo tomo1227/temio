@@ -21,6 +21,25 @@ struct LocationModelTests {
   }
 
   @Test
+  func spotTimeOfDayPersistsAndCanBeCleared() throws {
+    let container = try makeContainer()
+    let context = makeContext(container)
+    let location = Location(
+      name: "河口湖", latitude: 35.5086, longitude: 138.7764, timeOfDay: .earlyMorning)
+    context.insert(location)
+    try context.save()
+
+    let editingContext = makeContext(container)
+    let fetched = try #require(try editingContext.fetch(FetchDescriptor<Location>()).first)
+    #expect(fetched.timeOfDay == .earlyMorning)
+
+    fetched.timeOfDay = nil
+    try editingContext.save()
+    let reloaded = try #require(try makeContext(container).fetch(FetchDescriptor<Location>()).first)
+    #expect(reloaded.timeOfDay == nil)
+  }
+
+  @Test
   func visitHistoryPersistsAcrossYears() throws {
     let context = makeContext(try makeContainer())
 

@@ -14,6 +14,12 @@ public final class Location {
   public var memo: String?
   public var bestSeasonStart: Date?
   public var bestSeasonEnd: Date?
+  private var timeOfDayRawValue: String?
+
+  public var timeOfDay: SpotTimeOfDay? {
+    get { timeOfDayRawValue.flatMap(SpotTimeOfDay.init(rawValue:)) }
+    set { timeOfDayRawValue = newValue?.rawValue }
+  }
 
   /// 共有元（SNS / Web から直接登録された場合のみ存在する）。
   @Relationship
@@ -40,6 +46,7 @@ public final class Location {
     memo: String? = nil,
     bestSeasonStart: Date? = nil,
     bestSeasonEnd: Date? = nil,
+    timeOfDay: SpotTimeOfDay? = nil,
     source: Source? = nil
   ) {
     self.name = name
@@ -50,6 +57,7 @@ public final class Location {
     self.memo = memo
     self.bestSeasonStart = bestSeasonStart
     self.bestSeasonEnd = bestSeasonEnd
+    self.timeOfDayRawValue = timeOfDay?.rawValue
     self.source = source
   }
 }

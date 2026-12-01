@@ -121,7 +121,7 @@ SwiftData。1 型 1 ファイル。多数対多数は **片側のみ `@Relations
 Location (撮影スポット)
  ├─ name, latitude, longitude, address
  ├─ category: LocationCategory   # 固定 7 種 (自然・風景 / 天体・星景 / 花・植物 / 海・水辺 / 建築・街並み / 野生動物 / その他)
- ├─ memo, bestSeasonStart/End
+ ├─ memo, bestSeasonStart/End, timeOfDay（任意のおすすめ撮影時間帯）
  ├─ tags: [Tag]                  # M:N (Tag 側は inverse を持たない素配列)
  ├─ visits: [Visit]              # 1:N, cascade
  ├─ schedules: [Schedule]        # 1:N, cascade
@@ -209,7 +209,7 @@ TidePrediction (TTL キャッシュ)    ├─ stationCode, fetchedAt, events: [
 - 検証: SwiftData リレーションテスト、複数年訪問、タグ M:N
 
 ### Phase 2: 地図
-- MapKit 統合、カスタムマーカー、カテゴリ / タグ / ステータス / 期間フィルタ（共通エンジン）
+- MapKit 統合、カスタムマーカー、カテゴリ / タグ / 時間帯 / ステータス / 期間フィルタ（共通エンジン）
 - 地図からのスポット新規登録、スポット詳細への遷移
 - 外部ナビ起動（Apple Maps / Google Maps URL Scheme）
 

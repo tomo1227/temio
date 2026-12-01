@@ -157,7 +157,7 @@ struct LocationDetailView: View {
   }
 }
 
-/// スポットの基本情報（カテゴリ・住所・ベストシーズン・タグ）。
+/// スポットの基本情報（カテゴリ・住所・時間帯・ベストシーズン・タグ）。
 private struct LocationSummarySection: View {
   let location: Location
 
@@ -172,6 +172,12 @@ private struct LocationSummarySection: View {
       if let address = location.address, !address.isEmpty {
         Text(address)
           .font(TemioTypography.body)
+      }
+      if let timeOfDay = location.timeOfDay {
+        LabeledContent("撮影におすすめの時間帯") {
+          Text(timeOfDay.displayName)
+        }
+        .font(TemioTypography.caption)
       }
       if let bestSeason = bestSeasonText {
         Label(bestSeason, systemImage: "leaf")

@@ -16,6 +16,19 @@ extension LocationCategory {
   }
 }
 
+extension SpotTimeOfDay {
+  var displayName: LocalizedStringKey {
+    switch self {
+    case .earlyMorning: "早朝"
+    case .morning: "朝"
+    case .daytime: "昼"
+    case .evening: "夕方"
+    case .night: "夜"
+    case .lateNight: "深夜"
+    }
+  }
+}
+
 /// 撮影予定ステータスの日本語表示名。
 extension ScheduleStatus {
   public var displayName: String {

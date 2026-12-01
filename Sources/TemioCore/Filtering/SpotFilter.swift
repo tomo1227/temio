@@ -9,6 +9,9 @@ public struct SpotFilter: Equatable, Sendable {
   /// 選択されたカテゴリ。空配列は全カテゴリを意味する。
   public var categories: Set<LocationCategory>
 
+  /// スポットに登録された時間帯。空集合は指定なし。
+  public var timesOfDay: Set<SpotTimeOfDay>
+
   /// 選択されたタグ名。
   public var tagNames: Set<String>
 
@@ -26,6 +29,7 @@ public struct SpotFilter: Equatable, Sendable {
 
   public init(
     categories: Set<LocationCategory> = [],
+    timesOfDay: Set<SpotTimeOfDay> = [],
     tagNames: Set<String> = [],
     tagMatch: TagMatchMode = .any,
     scheduleStatuses: Set<ScheduleStatus> = [],
@@ -33,6 +37,7 @@ public struct SpotFilter: Equatable, Sendable {
     dateRange: DateRange? = nil
   ) {
     self.categories = categories
+    self.timesOfDay = timesOfDay
     self.tagNames = tagNames
     self.tagMatch = tagMatch
     self.scheduleStatuses = scheduleStatuses
@@ -44,7 +49,8 @@ public struct SpotFilter: Equatable, Sendable {
   ///
   /// `hidesCompletedSchedules` は表示オプションであり、スポット自体の絞り込み条件ではないため対象外。
   public var isEmpty: Bool {
-    categories.isEmpty && tagNames.isEmpty && scheduleStatuses.isEmpty && dateRange == nil
+    categories.isEmpty && timesOfDay.isEmpty && tagNames.isEmpty && scheduleStatuses.isEmpty
+      && dateRange == nil
   }
 
   /// 条件を満たすスポットだけを残す。
@@ -54,13 +60,14 @@ public struct SpotFilter: Equatable, Sendable {
 
   /// スポットが条件に合致するか。
   ///
-  /// スポット自体の属性（カテゴリ・タグ）と、期間指定がある場合は
+  /// スポット自体の属性（カテゴリ・時間帯・タグ）と、期間指定がある場合は
   /// 訪問履歴・表示対象の撮影予定の存在を判定する。
   /// `hidesCompletedSchedules` はスポットの存否ではなく撮影予定の表示に影響する。
   public func matches(_ location: Location) -> Bool {
     if !categories.isEmpty && !categories.contains(location.category) {
       return false
     }
+    guard matchesTimeOfDay(of: location) else { return false }
 
     if !tagNames.isEmpty {
       let names = Set(location.tags.map(\.name))
@@ -91,6 +98,13 @@ public struct SpotFilter: Equatable, Sendable {
     return true
   }
 
+  /// スポットの時間帯が選択済みのいずれかに一致するか。指定なしなら未設定のスポットも含む。
+  public func matchesTimeOfDay(of location: Location) -> Bool {
+    if timesOfDay.isEmpty { return true }
+    guard let timeOfDay = location.timeOfDay else { return false }
+    return timesOfDay.contains(timeOfDay)
+  }
+
   /// スポットに紐づく撮影予定のうち、このフィルタで表示すべきもの。
   public func visibleSchedules(of location: Location) -> [Schedule] {
     visibleSchedules(of: location, in: dateRange)
@@ -107,7 +121,8 @@ public struct SpotFilter: Equatable, Sendable {
   }
 
   private func visibleSchedules(of location: Location, in dateRange: DateRange?) -> [Schedule] {
-    location.schedules.filter { schedule in
+    guard matchesTimeOfDay(of: location) else { return [] }
+    return location.schedules.filter { schedule in
       guard !hidesCompletedSchedules || schedule.status != .completed else { return false }
       if !scheduleStatuses.isEmpty && !scheduleStatuses.contains(schedule.status) {
         return false

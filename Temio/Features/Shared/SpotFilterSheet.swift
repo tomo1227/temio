@@ -16,6 +16,13 @@ struct SpotFilterSheet: View {
         Section("カテゴリ") {
           categoryChips
         }
+        Section {
+          timeOfDayChips
+        } header: {
+          Text("時間帯")
+        } footer: {
+          Text("スポットに登録された撮影におすすめの時間帯で絞り込みます。")
+        }
         Section("タグ") {
           tagChips
           if !filter.tagNames.isEmpty {
@@ -88,6 +95,22 @@ struct SpotFilterSheet: View {
             }
           }
         }
+      }
+    }
+  }
+
+  private var timeOfDayChips: some View {
+    FlowChips {
+      ForEach(SpotTimeOfDay.allCases) { timeOfDay in
+        let isSelected = filter.timesOfDay.contains(timeOfDay)
+        chip(Text(timeOfDay.displayName), isSelected: isSelected, tint: .accentColor) {
+          if isSelected {
+            filter.timesOfDay.remove(timeOfDay)
+          } else {
+            filter.timesOfDay.insert(timeOfDay)
+          }
+        }
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
       }
     }
   }

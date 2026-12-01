@@ -152,6 +152,7 @@ struct DayDetailPanel: View {
     guard let dayInterval else { return [] }
     return allSchedules.filter { schedule in
       schedule.startsAt < dayInterval.end && schedule.endsAt > dayInterval.start
+        && filter.matchesTimeOfDay(of: schedule.location)
     }
   }
 

@@ -162,8 +162,9 @@ struct CalendarDayBuckets {
     return visibleVisits.filter { $0.visitedAt >= start && $0.visitedAt < end }.count
   }
 
-  /// 表示対象の撮影予定か（完了表示オプションとステータス条件を適用）。
+  /// 表示対象の撮影予定か（スポットの時間帯、完了表示オプション、ステータス条件を適用）。
   private static func isVisible(_ schedule: Schedule, filter: SpotFilter) -> Bool {
+    guard filter.matchesTimeOfDay(of: schedule.location) else { return false }
     guard !filter.hidesCompletedSchedules || schedule.status != .completed else {
       return false
     }

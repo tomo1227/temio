@@ -6,6 +6,7 @@ extension SpotFilter {
   var conditionCount: Int {
     var count = 0
     if !categories.isEmpty { count += 1 }
+    if !timesOfDay.isEmpty { count += 1 }
     if !tagNames.isEmpty { count += 1 }
     if !scheduleStatuses.isEmpty { count += 1 }
     if dateRange != nil { count += 1 }

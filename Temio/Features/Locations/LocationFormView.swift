@@ -23,6 +23,7 @@ struct LocationFormView: View {
   @State private var longitudeText = ""
   @State private var address = ""
   @State private var category: LocationCategory = .natureLandscape
+  @State private var timeOfDay: SpotTimeOfDay?
   @State private var memo = ""
   @State private var selectedTags: Set<Tag> = []
   @State private var hasBestSeason = false
@@ -31,6 +32,7 @@ struct LocationFormView: View {
   @State private var pickedItems: [PhotosPickerItem] = []
   @State private var referenceURLText = ""
   @State private var referenceCaption = ""
+  @State private var saveError: String?
 
   private var isValid: Bool {
     !trimmedName.isEmpty && Double(latitudeText) != nil && Double(longitudeText) != nil
@@ -56,6 +58,7 @@ struct LocationFormView: View {
     self.location = location
     self.initialCoordinate = initialCoordinate
     self.initialSource = initialSource
+    _timeOfDay = State(initialValue: location?.timeOfDay)
     let fallbackStart = Calendar.current.date(from: DateComponents(month: 4, day: 1)) ?? .now
     let fallbackEnd = Calendar.current.date(from: DateComponents(month: 4, day: 30)) ?? .now
 
@@ -107,6 +110,12 @@ struct LocationFormView: View {
               .tag(category)
           }
         }
+        Picker("撮影におすすめの時間帯", selection: $timeOfDay) {
+          Text("指定しない").tag(SpotTimeOfDay?.none)
+          ForEach(SpotTimeOfDay.allCases) { timeOfDay in
+            Text(timeOfDay.displayName).tag(SpotTimeOfDay?.some(timeOfDay))
+          }
+        }
       }
       Section("座標") {
         TextField("緯度", text: $latitudeText)
@@ -156,6 +165,11 @@ struct LocationFormView: View {
           .disabled(!isValid)
       }
     }
+    .alert("スポットを保存できませんでした", item: $saveError) { _ in
+      Button("OK", role: .cancel) {}
+    } message: { message in
+      Text(message)
+    }
   }
 
   private func save() {
@@ -176,8 +190,13 @@ struct LocationFormView: View {
         linkSource: initialSource)
     }
 
-    try? modelContext.save()
-    dismiss()
+    do {
+      try modelContext.save()
+      dismiss()
+    } catch {
+      modelContext.rollback()
+      saveError = error.localizedDescription
+    }
   }
 
   /// 保存内容を Location へ反映する。新規作成時は initialSource をここで紐付ける。
@@ -192,6 +211,7 @@ struct LocationFormView: View {
     location.longitude = longitude
     location.address = trimmedAddress.isEmpty ? nil : trimmedAddress
     location.category = category
+    location.timeOfDay = timeOfDay
     location.memo = trimmedMemo.isEmpty ? nil : trimmedMemo
     location.tags = Array(selectedTags)
     location.bestSeasonStart = hasBestSeason ? bestSeasonStart : nil
@@ -212,7 +232,6 @@ struct LocationFormView: View {
       photo.location = location
       location.photos.append(photo)
     }
-    pickedItems = []
   }
 
   /// 参考画像 URL を Source (previewImageURL) として紐付ける（要件 §3.1「参考URL」「参考画像」）。
@@ -232,8 +251,6 @@ struct LocationFormView: View {
       location.source = source
       modelContext.insert(source)
     }
-    referenceURLText = ""
-    referenceCaption = ""
   }
 }
 
