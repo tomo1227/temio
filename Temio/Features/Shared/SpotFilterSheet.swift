@@ -7,6 +7,8 @@ struct SpotFilterSheet: View {
   @Binding var filter: SpotFilter
   @Query(sort: \Tag.name) private var allTags: [Tag]
   @Environment(\.dismiss) private var dismiss
+  /// 全チップ共通の最小の高さ。HIG の 44pt タップターゲットを満たし、Dynamic Type に追従して拡縮する。
+  @ScaledMetric(relativeTo: .caption) private var chipMinHeight: CGFloat = 44
 
   var body: some View {
     NavigationStack {
@@ -55,7 +57,10 @@ struct SpotFilterSheet: View {
     FlowChips {
       ForEach(LocationCategory.allCases) { category in
         chip(
-          Label(category.displayName, systemImage: category.style.symbol),
+          HStack(spacing: 4) {
+            Image(systemName: category.style.symbol)
+            Text(category.displayName)
+          },
           isSelected: filter.categories.contains(category),
           tint: category.style.tint
         ) {
@@ -127,8 +132,16 @@ struct SpotFilterSheet: View {
     Button(action: action) {
       label
         .font(TemioTypography.caption)
+        // ラベルの折り返しを潰し、長いラベルも1行に収める。これで全チップの理想高が
+        // 最小高さに揃い、FlowLayout の行高が安定する。
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+        // ラベルを実幅で測らせ、行内の中央に配置する。これがないと Label や Text が
+        // 提案幅いっぱいに広がり、理想幅の測定と見た目の中央寄せが崩れる。
+        .fixedSize(horizontal: true, vertical: false)
         .padding(.horizontal, TemioTheme.Spacing.tight)
-        .padding(.vertical, 6)
+        // FlowLayout の統一幅・統一行高の提案を受け、チップを行の大きさいっぱいに広げて揃える。
+        .frame(maxWidth: .infinity, minHeight: chipMinHeight, maxHeight: .infinity)
         .background(
           Capsule().fill(isSelected ? AnyShapeStyle(tint.opacity(0.2)) : AnyShapeStyle(.quaternary))
         )
