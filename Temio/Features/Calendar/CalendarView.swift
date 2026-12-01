@@ -8,7 +8,7 @@ enum CalendarDisplayMode: String, CaseIterable, Identifiable {
 
   var id: String { rawValue }
 
-  var title: String {
+  var title: LocalizedStringKey {
     switch self {
     case .month: "月"
     case .week: "週"
@@ -32,27 +32,9 @@ struct CalendarView: View {
 
   var body: some View {
     NavigationStack {
-      Group {
-        switch mode {
-        case .month: CalendarMonthView(
-          focusedDate: $focusedDate,
-          mode: $mode,
-          selectedDay: $selectedDay,
-          filter: filter,
-          buckets: dayBuckets()
-        )
-        case .week: CalendarWeekView(
-          focusedDate: $focusedDate,
-          selectedDay: $selectedDay,
-          buckets: dayBuckets()
-        )
-        case .year: CalendarYearView(
-          focusedDate: $focusedDate,
-          mode: $mode,
-          buckets: dayBuckets()
-        )
-        case .list: CalendarListView(buckets: dayBuckets())
-        }
+      VStack(spacing: 0) {
+        modePicker
+        calendarContent
       }
       .navigationTitle("カレンダー")
       .toolbarTitleDisplayMode(.inline)
@@ -70,6 +52,54 @@ struct CalendarView: View {
       .sheet(isPresented: $isShowingFilter) {
         SpotFilterSheet(filter: $filter)
       }
+    }
+  }
+
+  private var modePicker: some View {
+    Picker("表示", selection: $mode) {
+      ForEach(CalendarDisplayMode.allCases) { displayMode in
+        Text(displayMode.title).tag(displayMode)
+      }
+    }
+    .pickerStyle(.segmented)
+    .labelsHidden()
+    .padding(.horizontal, TemioTheme.Spacing.edge)
+    .padding(.vertical, TemioTheme.Spacing.tight)
+    .frame(maxWidth: .infinity)
+    .background(.bar)
+  }
+
+  @ContentBuilder
+  private var calendarContent: some View {
+    switch mode {
+    case .month:
+      CalendarMonthView(
+        focusedDate: $focusedDate,
+        selectedDay: $selectedDay,
+        filter: filter,
+        buckets: dayBuckets()
+      ) {
+        mode = .year
+      }
+    case .week:
+      CalendarWeekView(
+        focusedDate: $focusedDate,
+        selectedDay: $selectedDay,
+        buckets: dayBuckets()
+      )
+    case .year:
+      CalendarYearView(
+        focusedDate: $focusedDate,
+        buckets: dayBuckets()
+      ) { month in
+        if let selectedDay, !calendar.isDate(selectedDay, equalTo: month, toGranularity: .month) {
+          self.selectedDay = nil
+        }
+        focusedDate = month
+        mode = .month
+      }
+    case .list:
+      CalendarListView(buckets: dayBuckets())
     }
   }
 

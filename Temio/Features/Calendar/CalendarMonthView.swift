@@ -4,10 +4,10 @@ import TemioCore
 /// 月グリッド表示。ナビゲーション・曜日ヘッダー・選択日の詳細パネルを含む。
 struct CalendarMonthView: View {
   @Binding var focusedDate: Date
-  @Binding var mode: CalendarDisplayMode
   @Binding var selectedDay: Date?
   let filter: SpotFilter
   let buckets: CalendarDayBuckets
+  let showYear: () -> Void
 
   private var calendar: Calendar { Calendar.current }
 
@@ -30,41 +30,37 @@ struct CalendarMonthView: View {
   }
 
   private var navigation: some View {
-    VStack(spacing: TemioTheme.Spacing.tight / 2) {
-      HStack {
-        Button {
-          focusedDate =
-            calendar.date(byAdding: .month, value: -1, to: focusedDate)
-            ?? focusedDate
-        } label: {
-          Image(systemName: "chevron.left")
-        }
-        .accessibilityLabel("前の月")
-
-        Spacer()
-
-        Picker("表示", selection: $mode) {
-          ForEach(CalendarDisplayMode.allCases) { displayMode in
-            Text(displayMode.title).tag(displayMode)
-          }
-        }
-        .pickerStyle(.segmented)
-        .labelsHidden()
-        .fixedSize()
-
-        Spacer()
-
-        Button {
-          focusedDate =
-            calendar.date(byAdding: .month, value: 1, to: focusedDate)
-            ?? focusedDate
-        } label: {
-          Image(systemName: "chevron.right")
-        }
-        .accessibilityLabel("次の月")
+    HStack {
+      Button {
+        focusedDate =
+          calendar.date(byAdding: .month, value: -1, to: focusedDate)
+          ?? focusedDate
+      } label: {
+        Image(systemName: "chevron.left")
       }
-      Text(focusedDate, format: .dateTime.year().month())
-        .font(TemioTypography.heading)
+      .accessibilityLabel("前の月")
+
+      Spacer()
+      Button(action: showYear) {
+        HStack(spacing: TemioTheme.Spacing.tight / 2) {
+          Text(focusedDate, format: .dateTime.year().month())
+            .font(TemioTypography.heading)
+          Image(systemName: "chevron.down")
+            .font(TemioTypography.caption)
+        }
+      }
+      .accessibilityLabel("年を選ぶ")
+      .accessibilityValue(Text(focusedDate, format: .dateTime.year().month()))
+      Spacer()
+
+      Button {
+        focusedDate =
+          calendar.date(byAdding: .month, value: 1, to: focusedDate)
+          ?? focusedDate
+      } label: {
+        Image(systemName: "chevron.right")
+      }
+      .accessibilityLabel("次の月")
     }
     .padding(.horizontal, TemioTheme.Spacing.edge)
     .padding(.vertical, TemioTheme.Spacing.tight)
