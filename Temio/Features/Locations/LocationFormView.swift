@@ -22,6 +22,10 @@ struct LocationFormView: View {
   @State private var latitudeText = ""
   @State private var longitudeText = ""
   @State private var address = ""
+  @State private var wasAddressAutofilled = false
+  @State private var addressWasEdited = false
+  @State private var isLookingUpAddress = false
+  @State private var addressLookupFailed = false
   @State private var category: LocationCategory = .natureLandscape
   @State private var timeOfDay: SpotTimeOfDay?
   @State private var memo = ""
@@ -44,6 +48,17 @@ struct LocationFormView: View {
 
   private var trimmedAddress: String {
     address.trimmingCharacters(in: .whitespaces)
+  }
+
+  private var editableAddress: Binding<String> {
+    Binding(
+      get: { address },
+      set: {
+        address = $0
+        addressWasEdited = true
+        wasAddressAutofilled = false
+        addressLookupFailed = false
+      })
   }
 
   private var trimmedMemo: String {
@@ -102,7 +117,14 @@ struct LocationFormView: View {
     Form {
       Section("スポット情報") {
         TextField("スポット名", text: $name)
-        TextField("住所（任意）", text: $address)
+        TextField("住所（任意）", text: editableAddress)
+        if isLookingUpAddress && !addressWasEdited {
+          ProgressView("住所を取得中")
+        } else if addressLookupFailed {
+          Text("住所を取得できませんでした。手入力できます。")
+            .font(TemioTypography.caption)
+            .foregroundStyle(.secondary)
+        }
         Picker("カテゴリ", selection: $category) {
           ForEach(LocationCategory.allCases) { category in
             Label(category.displayName, systemImage: category.style.symbol)
@@ -152,6 +174,14 @@ struct LocationFormView: View {
         referenceCaption: $referenceCaption
       )
     }
+    .task { await autofillAddressFromMap() }
+    .onChange(of: [latitudeText, longitudeText]) {
+      if wasAddressAutofilled {
+        address = ""
+        wasAddressAutofilled = false
+      }
+      addressLookupFailed = false
+    }
     .navigationTitle(location == nil ? "スポットを追加" : "スポットを編集")
     #if os(iOS)
       .navigationBarTitleDisplayMode(.inline)
@@ -169,6 +199,37 @@ struct LocationFormView: View {
       Button("OK", role: .cancel) {}
     } message: { message in
       Text(message)
+    }
+  }
+
+  private func autofillAddressFromMap() async {
+    guard location == nil, let initialCoordinate, !addressWasEdited, address.isEmpty else { return }
+    let coordinateTexts = [String(initialCoordinate.latitude), String(initialCoordinate.longitude)]
+    guard coordinateTexts == [latitudeText, longitudeText] else { return }
+
+    let mapLocation = CLLocation(
+      latitude: initialCoordinate.latitude, longitude: initialCoordinate.longitude)
+    guard let request = MKReverseGeocodingRequest(location: mapLocation) else {
+      addressLookupFailed = true
+      return
+    }
+
+    isLookingUpAddress = true
+    defer { isLookingUpAddress = false }
+    do {
+      let items = try await request.mapItems
+      try Task.checkCancellation()
+      guard !addressWasEdited, coordinateTexts == [latitudeText, longitudeText] else { return }
+      if let result = items.first?.address?.fullAddress, !result.isEmpty {
+        address = result
+        wasAddressAutofilled = true
+      } else {
+        addressLookupFailed = true
+      }
+    } catch {
+      guard !Task.isCancelled, !addressWasEdited, coordinateTexts == [latitudeText, longitudeText]
+      else { return }
+      addressLookupFailed = true
     }
   }
 

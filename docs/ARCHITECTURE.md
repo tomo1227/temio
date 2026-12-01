@@ -206,6 +206,7 @@ TidePrediction (TTL キャッシュ)    ├─ stationCode, fetchedAt, events: [
 - 全ドメインモデル実装（§5）とリレーション、ScheduleStatus の wantToGo 修正
 - デザインシステムの土台（テーマ、タイポ、liquid-glass 前提のコンポーネント規約）
 - スポット CRUD、カテゴリ・タグ管理、一覧
+- 地図からのスポット追加では、地図の中心座標から住所を逆引きして入力する。住所は編集・省略可能。
 - 検証: SwiftData リレーションテスト、複数年訪問、タグ M:N
 
 ### Phase 2: 地図
