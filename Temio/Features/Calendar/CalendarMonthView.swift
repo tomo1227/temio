@@ -7,9 +7,20 @@ struct CalendarMonthView: View {
   @Binding var selectedDay: Date?
   let filter: SpotFilter
   let buckets: CalendarDayBuckets
-  let showYear: () -> Void
 
-  private var calendar: Calendar { Calendar.current }
+  @State private var isChoosingMonth = false
+  @State private var chosenYear = 1
+  @State private var chosenMonth = 1
+  @State private var yearRange = 1...1
+  @State private var invalidMonth = false
+
+  private var calendar: Calendar {
+    var calendar = Calendar.current
+    let firstWeekday = calendar.firstWeekday
+    calendar.locale = Locale(identifier: "ja_JP")
+    calendar.firstWeekday = firstWeekday
+    return calendar
+  }
 
   private let gridColumns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 7)
 
@@ -27,6 +38,9 @@ struct CalendarMonthView: View {
     }
     .safeAreaInset(edge: .bottom) { selectedDayPanel }
     .animation(.default, value: selectedDay)
+    .sheet(isPresented: $isChoosingMonth) {
+      monthPicker
+    }
   }
 
   private var navigation: some View {
@@ -41,7 +55,9 @@ struct CalendarMonthView: View {
       .accessibilityLabel("前の月")
 
       Spacer()
-      Button(action: showYear) {
+      Button {
+        isChoosingMonth = true
+      } label: {
         HStack(spacing: TemioTheme.Spacing.tight / 2) {
           Text(focusedDate, format: .dateTime.year().month())
             .font(TemioTypography.heading)
@@ -49,7 +65,7 @@ struct CalendarMonthView: View {
             .font(TemioTypography.caption)
         }
       }
-      .accessibilityLabel("年を選ぶ")
+      .accessibilityLabel("年月を選ぶ")
       .accessibilityValue(Text(focusedDate, format: .dateTime.year().month()))
       Spacer()
 
@@ -65,6 +81,63 @@ struct CalendarMonthView: View {
     .padding(.horizontal, TemioTheme.Spacing.edge)
     .padding(.vertical, TemioTheme.Spacing.tight)
     .background(.bar)
+  }
+
+  private var monthPicker: some View {
+    NavigationStack {
+      HStack(spacing: 0) {
+        Picker("年", selection: $chosenYear) {
+          ForEach(yearRange, id: \.self) { year in
+            Text(String(year)).tag(year)
+          }
+        }
+        Picker("月", selection: $chosenMonth) {
+          ForEach(1...calendar.monthSymbols.count, id: \.self) { month in
+            Text(calendar.monthSymbols[month - 1]).tag(month)
+          }
+        }
+      }
+      #if os(iOS)
+        .pickerStyle(.wheel)
+      #endif
+      .navigationTitle("年月を選ぶ")
+      #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+      #endif
+      .toolbar {
+        ToolbarItem(placement: .cancellationAction) {
+          Button("キャンセル", role: .cancel) { isChoosingMonth = false }
+        }
+        ToolbarItem(placement: .confirmationAction) {
+          Button("完了") {
+            var components = calendar.dateComponents([.era, .year, .month], from: focusedDate)
+            components.year = chosenYear
+            components.month = chosenMonth
+            components.day = 1
+            if let date = calendar.date(from: components) {
+              focusedDate = date
+              if let selectedDay,
+                !calendar.isDate(selectedDay, equalTo: date, toGranularity: .month)
+              {
+                self.selectedDay = nil
+              }
+              isChoosingMonth = false
+            } else {
+              invalidMonth = true
+            }
+          }
+        }
+      }
+    }
+    .presentationDetents([.medium, .large])
+    .alert("選択した年月を表示できません", isPresented: $invalidMonth) {
+      Button("OK", role: .cancel) {}
+    }
+    .onAppear {
+      chosenYear = calendar.component(.year, from: focusedDate)
+      chosenMonth = calendar.component(.month, from: focusedDate)
+      yearRange = max(1, chosenYear - 100)...(chosenYear + 100)
+    }
   }
 
   /// 曜日ヘッダー。スクロールに追従せず常時表示する。

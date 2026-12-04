@@ -5,7 +5,7 @@ import TemioCore
 enum NaturalInfoFormatting {
   /// 時刻を「6:32」形式で整形する。
   static func time(_ date: Date) -> String {
-    date.formatted(.dateTime.hour().minute())
+    date.formatted(.dateTime.hour().minute().locale(Locale(identifier: "ja_JP")))
   }
 
   /// DateInterval を「6:32 – 7:18」形式で整形する。

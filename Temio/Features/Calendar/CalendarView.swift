@@ -53,6 +53,7 @@ struct CalendarView: View {
         SpotFilterSheet(filter: $filter)
       }
     }
+    .environment(\.locale, Locale(identifier: "ja_JP"))
   }
 
   private var modePicker: some View {
@@ -78,9 +79,7 @@ struct CalendarView: View {
         selectedDay: $selectedDay,
         filter: filter,
         buckets: dayBuckets()
-      ) {
-        mode = .year
-      }
+      )
     case .week:
       CalendarWeekView(
         focusedDate: $focusedDate,
